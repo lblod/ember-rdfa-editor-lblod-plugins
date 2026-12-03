@@ -1,5 +1,7 @@
 allowBuilds:
   core-js: true
+minimumReleaseAgeExclude:
+  - '@lblod/ember-rdfa-editor@13.20.1-dev.f03733e68d72807cd087f8caf74de2823361f164'
 overrides:
   'prosemirror-model': '^1.25.9'
   '@codemirror/state': '^6.7.0'
