@@ -22,12 +22,14 @@ import { AddIcon } from '@appuniversum/ember-appuniversum/components/icons/add';
 import AuButton from '@appuniversum/ember-appuniversum/components/au-button';
 import { on } from '@ember/modifier';
 import t from 'ember-intl/helpers/t';
+import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 
 import SearchModal from './citations/search-modal';
 
 interface Args {
   controller: SayController;
   config: CitationPluginEmberComponentConfig;
+  useInsertPaneButton?: boolean;
 }
 
 export default class EditorPluginsCitationInsertComponent extends Component<Args> {
@@ -169,17 +171,27 @@ export default class EditorPluginsCitationInsertComponent extends Component<Args
   }
 
   <template>
-    <li class='au-c-list__item'>
-      <AuButton
+    {{#if @useInsertPaneButton}}
+      <InsertPaneButton
         @icon={{AddIcon}}
-        @iconAlignment='left'
-        @skin='link'
-        @disabled={{this.disableInsert}}
+        disabled={{this.disableInsert}}
         {{on 'click' this.openModal}}
       >
         {{t 'citaten-plugin.insert.title'}}
-      </AuButton>
-    </li>
+      </InsertPaneButton>
+    {{else}}
+      <li class='au-c-list__item'>
+        <AuButton
+          @icon={{AddIcon}}
+          @iconAlignment='left'
+          @skin='link'
+          @disabled={{this.disableInsert}}
+          {{on 'click' this.openModal}}
+        >
+          {{t 'citaten-plugin.insert.title'}}
+        </AuButton>
+      </li>
+    {{/if}}
 
     <SearchModal
       @open={{this.showModal}}
