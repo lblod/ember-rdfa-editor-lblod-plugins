@@ -103,15 +103,18 @@
           />
         {{/if}}
       </:default>
-      <:sidebarRight as |container|>
+      <:sidebarLeft as |container|>
         {{#if this.useNewSidebar}}
           <Sidebar
             @useNew={{true}}
-            @panelPlacement='left'
+            @panelPlacement='right'
             @controller={{container.controller}}
             @tabs={{this.sidebarTabs}}
           />
-        {{else}}
+        {{/if}}
+      </:sidebarLeft>
+      <:sidebarRight as |container|>
+        {{#unless this.useNewSidebar}}
           <SynchronizeMandatees
             @controller={{container.controller}}
             @config={{this.config.mandateeTable.config}}
@@ -256,7 +259,7 @@
               {{/if}}
             </div>
           </Sidebar>
-        {{/if}}
+        {{/unless}}
       </:sidebarRight>
     </EditorContainer>
   </:content>
