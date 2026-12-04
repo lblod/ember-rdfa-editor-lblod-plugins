@@ -13,11 +13,13 @@ import {
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin';
 import { createSnippetPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin/nodes/snippet-placeholder';
 import SnippetListModal from '@lblod/ember-rdfa-editor-lblod-plugins/components/snippet-plugin/snippet-list/snippet-list-modal';
+import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 
 interface Signature {
   Args: {
     controller: SayController;
     config: SnippetPluginConfig;
+    useInsertPaneButton?: boolean;
   };
 }
 const empty: string[] = [];
@@ -59,17 +61,27 @@ export default class SnippetPluginSnippetInsertPlaceholder extends Component<Sig
   }
 
   <template>
-    <li class='au-c-list__item'>
-      <AuButton
+    {{#if @useInsertPaneButton}}
+      <InsertPaneButton
         @icon={{AddIcon}}
-        @iconAlignment='left'
-        @skin='link'
-        @disabled={{not this.placeholderNode}}
+        disabled={{not this.placeholderNode}}
         {{on 'click' this.openModal}}
       >
         {{t 'snippet-plugin.insert.placeholder'}}
-      </AuButton>
-    </li>
+      </InsertPaneButton>
+    {{else}}
+      <li class='au-c-list__item'>
+        <AuButton
+          @icon={{AddIcon}}
+          @iconAlignment='left'
+          @skin='link'
+          @disabled={{not this.placeholderNode}}
+          {{on 'click' this.openModal}}
+        >
+          {{t 'snippet-plugin.insert.placeholder'}}
+        </AuButton>
+      </li>
+    {{/if}}
     {{#if this.isModalOpen}}
       <SnippetListModal
         @config={{@config}}

@@ -20,6 +20,7 @@ import {
 import { type SnippetListProperties } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin';
 import insertSnippet from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin/commands/insert-snippet';
 import SnippetFetchService from '@lblod/ember-rdfa-editor-lblod-plugins/services/snippet-fetch-service';
+import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 import SearchModal from './search-modal';
 
 interface Sig {
@@ -28,6 +29,7 @@ interface Sig {
     config: SnippetPluginConfig;
     listProperties: SnippetListProperties | undefined;
     allowMultipleSnippets?: boolean;
+    useInsertPaneButton?: boolean;
   };
 }
 
@@ -90,17 +92,27 @@ export default class SnippetInsertComponent extends Component<Sig> {
   });
 
   <template>
-    <li class='au-c-list__item'>
-      <AuButton
+    {{#if @useInsertPaneButton}}
+      <InsertPaneButton
         @icon={{AddIcon}}
-        @iconAlignment='left'
-        @skin='link'
-        @disabled={{this.disabled}}
+        disabled={{this.disabled}}
         {{on 'click' this.openModal}}
       >
         {{t 'snippet-plugin.insert.title'}}
-      </AuButton>
-    </li>
+      </InsertPaneButton>
+    {{else}}
+      <li class='au-c-list__item'>
+        <AuButton
+          @icon={{AddIcon}}
+          @iconAlignment='left'
+          @skin='link'
+          @disabled={{this.disabled}}
+          {{on 'click' this.openModal}}
+        >
+          {{t 'snippet-plugin.insert.title'}}
+        </AuButton>
+      </li>
+    {{/if}}
 
     <SearchModal
       @open={{this.showModal}}

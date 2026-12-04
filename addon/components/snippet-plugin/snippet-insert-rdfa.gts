@@ -16,6 +16,7 @@ interface Sig {
     controller: SayController;
     config: SnippetPluginConfig;
     node: ResolvedPNode;
+    useInsertPaneButton?: boolean;
   };
 }
 
@@ -72,6 +73,7 @@ export default class SnippetInsertRdfaComponent extends Component<Sig> {
       @controller={{@controller}}
       @listProperties={{this.listProperties}}
       @allowMultipleSnippets={{this.allowMultipleSnippets}}
+      @useInsertPaneButton={{@useInsertPaneButton}}
     />
   </template>
 }
