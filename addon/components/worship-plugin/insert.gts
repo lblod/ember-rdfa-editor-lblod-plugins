@@ -2,11 +2,15 @@ import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { AddIcon } from '@appuniversum/ember-appuniversum/components/icons/add';
+import AuButton from '@appuniversum/ember-appuniversum/components/au-button';
+import { on } from '@ember/modifier';
+import t from 'ember-intl/helpers/t';
 
 import { SayController } from '@lblod/ember-rdfa-editor';
 import { WorshipPluginConfig } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin';
 import { WorshipService } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/utils/fetchWorshipServices';
 import { insertWorshipService } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/utils/insertWorshipService';
+import SearchModal from './search-modal';
 
 interface Args {
   controller: SayController;
@@ -14,8 +18,6 @@ interface Args {
 }
 
 export default class WorshipPluginInsertComponent extends Component<Args> {
-  AddIcon = AddIcon;
-
   @tracked showModal = false;
 
   get controller() {
@@ -38,4 +40,24 @@ export default class WorshipPluginInsertComponent extends Component<Args> {
     insertWorshipService(this.controller, service);
     this.closeModal();
   }
+
+  <template>
+    <li class='au-c-list__item'>
+      <AuButton
+        @icon={{AddIcon}}
+        @iconAlignment='left'
+        @skin='link'
+        {{on 'click' this.openModal}}
+      >
+        {{t 'worship-plugin.insert.title'}}
+      </AuButton>
+    </li>
+
+    <SearchModal
+      @open={{this.showModal}}
+      @closeModal={{this.closeModal}}
+      @config={{@config}}
+      @onInsert={{this.onInsert}}
+    />
+  </template>
 }
