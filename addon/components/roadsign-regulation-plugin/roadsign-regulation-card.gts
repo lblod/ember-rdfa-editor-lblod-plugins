@@ -12,6 +12,8 @@ import { not } from 'ember-truth-helpers';
 import { on } from '@ember/modifier';
 import t from 'ember-intl/helpers/t';
 import { AddIcon } from '@appuniversum/ember-appuniversum/components/icons/add';
+import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
+import { RoadIcon } from '@lblod/ember-rdfa-editor-lblod-plugins/components/_private/appuniversum-icons';
 
 const ACCEPTED_TYPES = [
   'https://data.vlaanderen.be/id/concept/BesluitType/4d8f678a-6fa4-4d5f-a2a1-80974e43bf34',
@@ -27,6 +29,7 @@ type Signature = {
   Args: {
     controller: SayController;
     options: RoadsignRegulationPluginOptions;
+    useInsertPaneButton?: boolean;
   };
 };
 
@@ -75,17 +78,27 @@ export default class RoadsingRegulationCard extends Component<Signature> {
   }
 
   <template>
-    <li class='au-c-list__item'>
-      <AuButton
-        @skin='link'
-        @icon={{AddIcon}}
-        @iconAlignment='left'
-        @disabled={{not this.showCard}}
+    {{#if @useInsertPaneButton}}
+      <InsertPaneButton
+        @icon={{RoadIcon}}
+        disabled={{not this.showCard}}
         {{on 'click' this.openModal}}
       >
         {{t 'editor-plugins.roadsign-regulation.card.insert-measure'}}
-      </AuButton>
-    </li>
+      </InsertPaneButton>
+    {{else}}
+      <li class='au-c-list__item'>
+        <AuButton
+          @skin='link'
+          @icon={{AddIcon}}
+          @iconAlignment='left'
+          @disabled={{not this.showCard}}
+          {{on 'click' this.openModal}}
+        >
+          {{t 'editor-plugins.roadsign-regulation.card.insert-measure'}}
+        </AuButton>
+      </li>
+    {{/if}}
     <RoadsignsModal
       @modalOpen={{this.modalOpen}}
       @closeModal={{this.closeModal}}

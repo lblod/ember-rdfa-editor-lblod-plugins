@@ -1,101 +1,120 @@
 {{! @glint-nocheck: not typesafe yet }}
 {{! template-lint-disable no-bare-strings  }}
 {{page-title 'LBLOD Plugins - Besluit'}}
-<div {{did-insert this.setPrefixes}}>
-  <DummyContainer>
-    <:header>
-      <DebugTools @controller={{this.controller}} />
-    </:header>
-    <:content>
-      <EditorContainer
-        @controller={{this.controller}}
-        @editorOptions={{hash
-          showPaper=true
-          showToolbarBottom=null
-          showSidebarLeft=true
-          showSidebarRight=true
-        }}
-      >
-        <:toolbar as |container|>
-          <ResponsiveToolbar>
-            <:main as |Tb|>
-              <Tb.Group>
-                <Toolbar::History @controller={{container.controller}} />
-              </Tb.Group>
-              <Tb.Group>
-                <Toolbar::Styling @controller={{container.controller}} />
-              </Tb.Group>
-              <Tb.Group>
-                <ConfidentialityPlugin::Toolbar
-                  @controller={{container.controller}}
-                />
-              </Tb.Group>
-              <Tb.Group>
-                <Toolbar::List @controller={{container.controller}} />
-                <Plugins::Indentation::IndentationMenu
-                  @controller={{container.controller}}
-                />
-              </Tb.Group>
-              <Tb.Group>
-                <Plugins::Link::LinkMenu @controller={{container.controller}} />
-              </Tb.Group>
-              {{#if this.supportsTables}}
-                <Tb.Group>
-                  <Plugins::Table::TableMenu
-                    @controller={{container.controller}}
-                  />
-                </Tb.Group>
-              {{/if}}
-              <Tb.Group>
-                <Plugins::Heading::HeadingMenu
-                  @controller={{container.controller}}
-                />
-              </Tb.Group>
-              <Tb.Group>
-                <Plugins::Formatting::FormattingToggle
-                  @controller={{container.controller}}
-                />
-                <div class='say-rdfa-toggle'>
-                  <AuToggleSwitch
-                    @checked={{this.editableNodes}}
-                    @onChange={{this.toggleEditableNodes}}
-                  >
-                    Toggle editable nodes
-                  </AuToggleSwitch>
-                </div>
-              </Tb.Group>
-              <Plugins::HtmlEditor::Menu @controller={{container.controller}} />
-            </:main>
-            <:side>
-              <DocumentInformationModalButton
+<DummyContainer {{did-insert this.setPrefixes}}>
+  <:header>
+    <DebugTools @controller={{this.controller}} />
+  </:header>
+  <:content>
+    <EditorContainer
+      @controller={{this.controller}}
+      @useNewLayout={{this.useNewSidebar}}
+      @editorOptions={{hash
+        showPaper=true
+        showToolbarBottom=null
+        showSidebarLeft=true
+        showSidebarRight=true
+      }}
+    >
+      <:toolbar as |container|>
+        <ResponsiveToolbar>
+          <:main as |Tb|>
+            <Tb.Group>
+              <Toolbar::History @controller={{container.controller}} />
+            </Tb.Group>
+            <Tb.Group>
+              <Toolbar::Styling @controller={{container.controller}} />
+            </Tb.Group>
+            <Tb.Group>
+              <ConfidentialityPlugin::Toolbar
                 @controller={{container.controller}}
-                @besluitTypeOptions={{this.config.besluitType}}
-                @besluitTopicOptions={{this.config.besluitTopic}}
-                @besluitTargetGroupOptions={{this.config.besluitTargetGroup}}
               />
-            </:side>
-          </ResponsiveToolbar>
-        </:toolbar>
-        <:default>
-          <Editor
-            @plugins={{this.plugins}}
-            @schema={{this.schema}}
-            @nodeViews={{this.nodeViews}}
-            @rdfaEditorInit={{this.rdfaEditorInit}}
+            </Tb.Group>
+            <Tb.Group>
+              <Toolbar::List @controller={{container.controller}} />
+              <Plugins::Indentation::IndentationMenu
+                @controller={{container.controller}}
+              />
+            </Tb.Group>
+            <Tb.Group>
+              <Plugins::Link::LinkMenu @controller={{container.controller}} />
+            </Tb.Group>
+            {{#if this.supportsTables}}
+              <Tb.Group>
+                <Plugins::Table::TableMenu
+                  @controller={{container.controller}}
+                />
+              </Tb.Group>
+            {{/if}}
+            <Tb.Group>
+              <Plugins::Heading::HeadingMenu
+                @controller={{container.controller}}
+              />
+            </Tb.Group>
+            <Tb.Group>
+              <Plugins::Formatting::FormattingToggle
+                @controller={{container.controller}}
+              />
+              <div class='say-rdfa-toggle'>
+                <AuToggleSwitch
+                  @checked={{this.editableNodes}}
+                  @onChange={{this.toggleEditableNodes}}
+                >
+                  Toggle editable nodes
+                </AuToggleSwitch>
+              </div>
+              <div class='say-rdfa-toggle'>
+                <AuToggleSwitch
+                  @checked={{this.useNewSidebar}}
+                  @onChange={{this.toggleUseNewSidebar}}
+                >
+                  Use new sidebar
+                </AuToggleSwitch>
+              </div>
+            </Tb.Group>
+            <Plugins::HtmlEditor::Menu @controller={{container.controller}} />
+          </:main>
+          <:side>
+            <DocumentInformationModalButton
+              @controller={{container.controller}}
+              @besluitTypeOptions={{this.config.besluitType}}
+              @besluitTopicOptions={{this.config.besluitTopic}}
+              @besluitTargetGroupOptions={{this.config.besluitTargetGroup}}
+            />
+          </:side>
+        </ResponsiveToolbar>
+      </:toolbar>
+      <:default>
+        <Editor
+          @plugins={{this.plugins}}
+          @schema={{this.schema}}
+          @nodeViews={{this.nodeViews}}
+          @rdfaEditorInit={{this.rdfaEditorInit}}
+        />
+        {{#if this.controller}}
+          <this.ContextualActionsContainer
+            @controller={{this.controller}}
+            @getActions={{this.contextualActionGetters}}
+            @getGroups={{this.contextualGroupGetters}}
           />
-          {{#if this.controller}}
-            <this.ContextualActionsContainer
-              @controller={{this.controller}}
-              @getActions={{this.contextualActionGetters}}
-              @getGroups={{this.contextualGroupGetters}}
-            />
-            <this.FloatingDateContainer
-              @controller={{this.controller}}
-              @options={{this.dateOptions}}
-            />
-          {{/if}}
-        </:default>
-        <:sidebarRight as |container|>
+          <this.FloatingDateContainer
+            @controller={{this.controller}}
+            @options={{this.dateOptions}}
+          />
+        {{/if}}
+      </:default>
+      <:sidebarLeft as |container|>
+        {{#if this.useNewSidebar}}
+          <Sidebar
+            @useNew={{true}}
+            @panelPlacement='right'
+            @controller={{container.controller}}
+            @tabs={{this.sidebarTabs}}
+          />
+        {{/if}}
+      </:sidebarLeft>
+      <:sidebarRight as |container|>
+        {{#unless this.useNewSidebar}}
           <SynchronizeMandatees
             @controller={{container.controller}}
             @config={{this.config.mandateeTable.config}}
@@ -240,8 +259,8 @@
               {{/if}}
             </div>
           </Sidebar>
-        </:sidebarRight>
-      </EditorContainer>
-    </:content>
-  </DummyContainer>
-</div>
+        {{/unless}}
+      </:sidebarRight>
+    </EditorContainer>
+  </:content>
+</DummyContainer>

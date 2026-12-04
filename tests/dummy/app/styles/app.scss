@@ -2,9 +2,10 @@
    #DUMMY APP
    ================================== */
 
+@use 'c-dummy';
+
 @import '@appuniversum/ember-appuniversum/styles';
 @import '@lblod/ember-rdfa-editor';
-// @import 'test-app/c-dummy';
 @import 'citaten-plugin';
 @import 'date-plugin';
 @import 'variable-plugin';
@@ -22,6 +23,14 @@
 @import 'document-validation';
 @import 'locked-placeholder-plugin';
 @import 'common/tags';
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
 
 div.table-of-contents {
   padding: $au-unit-small !important;
