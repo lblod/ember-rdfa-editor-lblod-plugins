@@ -1,5 +1,5 @@
 import IntlService from 'ember-intl/services/intl';
-import { AddIcon } from '@appuniversum/ember-appuniversum/components/icons/add';
+import { TableInsertIcon } from '@appuniversum/ember-appuniversum/components/icons/table-insert';
 import type { InsertPaneAction } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 import { unwrap } from '@lblod/ember-rdfa-editor/utils/_private/option';
 
@@ -14,7 +14,7 @@ export const insertMandateeTable = ({
 }: InsertMandateeTableEntryOptions): InsertPaneAction => ({
   type: 'action',
   label: intl.t('mandatee-table-plugin.insert.title'),
-  icon: AddIcon,
+  icon: TableInsertIcon,
   keywords: ['mandatee', 'mandataris', 'table', 'tabel'],
   onClick: (controller) => {
     const mandateeTable = unwrap(

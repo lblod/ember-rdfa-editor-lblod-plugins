@@ -1,10 +1,10 @@
 import IntlService from 'ember-intl/services/intl';
 import { v4 as uuidv4 } from 'uuid';
 import { NodeSelection } from '@lblod/ember-rdfa-editor';
-import { AddIcon } from '@appuniversum/ember-appuniversum/components/icons/add';
 import type { InsertPaneAction } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 import type { LocationPluginConfig } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/node';
 import { replaceSelectionWithLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/_private/utils/node-utils';
+import { LocationMapIcon } from '@appuniversum/ember-appuniversum/components/icons/location-map';
 
 export type InsertLocationPlaceholderEntryOptions = {
   intl: IntlService;
@@ -19,7 +19,7 @@ export const insertLocationPlaceholder = ({
 }: InsertLocationPlaceholderEntryOptions): InsertPaneAction => ({
   type: 'action',
   label: intl.t('location-plugin.insert-placeholder'),
-  icon: AddIcon,
+  icon: LocationMapIcon,
   keywords: [
     'location',
     'locatie',

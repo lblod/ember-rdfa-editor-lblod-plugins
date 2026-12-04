@@ -1,6 +1,7 @@
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { AddIcon } from '@appuniversum/ember-appuniversum/components/icons/add';
+import { UserAddIcon } from '@appuniversum/ember-appuniversum/components/icons/user-add';
 
 import { SayController } from '@lblod/ember-rdfa-editor';
 import {
@@ -78,13 +79,13 @@ export default class LmbPluginInsertComponent extends Component<Args> {
 
   <template>
     {{#if @useInsertPaneButton}}
-      <InsertPaneButton @icon={{this.AddIcon}} {{on 'click' this.openModal}}>
+      <InsertPaneButton @icon={{UserAddIcon}} {{on 'click' this.openModal}}>
         {{t 'lmb-plugin.insert.title'}}
       </InsertPaneButton>
     {{else}}
       <li class='au-c-list__item'>
         <AuButton
-          @icon={{this.AddIcon}}
+          @icon={{AddIcon}}
           @iconAlignment='left'
           @skin='link'
           {{on 'click' this.openModal}}

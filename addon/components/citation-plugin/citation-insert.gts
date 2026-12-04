@@ -23,7 +23,7 @@ import AuButton from '@appuniversum/ember-appuniversum/components/au-button';
 import { on } from '@ember/modifier';
 import t from 'ember-intl/helpers/t';
 import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
-
+import { PencilWriteIcon } from '@appuniversum/ember-appuniversum/components/icons/pencil-write';
 import SearchModal from './citations/search-modal';
 
 interface Args {
@@ -173,7 +173,7 @@ export default class EditorPluginsCitationInsertComponent extends Component<Args
   <template>
     {{#if @useInsertPaneButton}}
       <InsertPaneButton
-        @icon={{AddIcon}}
+        @icon={{PencilWriteIcon}}
         disabled={{this.disableInsert}}
         {{on 'click' this.openModal}}
       >

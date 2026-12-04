@@ -1,5 +1,5 @@
 import IntlService from 'ember-intl/services/intl';
-import { AddIcon } from '@appuniversum/ember-appuniversum/components/icons/add';
+import { CommentIcon } from '@appuniversum/ember-appuniversum/components/icons/comment';
 import type { InsertPaneAction } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 import { insertTemplateComment as insertTemplateCommentCommand } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/template-comments-plugin/commands/insert-template-comment';
 
@@ -12,7 +12,7 @@ export const insertTemplateComment = ({
 }: InsertTemplateCommentEntryOptions): InsertPaneAction => ({
   type: 'action',
   label: intl.t('template-comments-plugin.insert.title'),
-  icon: AddIcon,
+  icon: CommentIcon,
   keywords: ['template comment', 'toelichting', 'comment'],
   onClick: (controller) =>
     controller.doCommand(insertTemplateCommentCommand(controller)),

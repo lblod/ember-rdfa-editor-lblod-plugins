@@ -22,6 +22,7 @@ import insertSnippet from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippe
 import SnippetFetchService from '@lblod/ember-rdfa-editor-lblod-plugins/services/snippet-fetch-service';
 import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 import SearchModal from './search-modal';
+import { PlusTextIcon } from '@appuniversum/ember-appuniversum/components/icons/plus-text';
 
 interface Sig {
   Args: {
@@ -94,7 +95,7 @@ export default class SnippetInsertComponent extends Component<Sig> {
   <template>
     {{#if @useInsertPaneButton}}
       <InsertPaneButton
-        @icon={{AddIcon}}
+        @icon={{PlusTextIcon}}
         disabled={{this.disabled}}
         {{on 'click' this.openModal}}
       >

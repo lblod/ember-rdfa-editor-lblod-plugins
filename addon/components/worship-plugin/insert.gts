@@ -12,6 +12,7 @@ import { WorshipPluginConfig } from '@lblod/ember-rdfa-editor-lblod-plugins/plug
 import { WorshipService } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/utils/fetchWorshipServices';
 import { insertWorshipService } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/utils/insertWorshipService';
 import SearchModal from './search-modal';
+import { UserGroupIcon } from '@appuniversum/ember-appuniversum/components/icons/user-group';
 
 interface Args {
   controller: SayController;
@@ -45,7 +46,7 @@ export default class WorshipPluginInsertComponent extends Component<Args> {
 
   <template>
     {{#if @useInsertPaneButton}}
-      <InsertPaneButton @icon={{AddIcon}} {{on 'click' this.openModal}}>
+      <InsertPaneButton @icon={{UserGroupIcon}} {{on 'click' this.openModal}}>
         {{t 'worship-plugin.insert.title'}}
       </InsertPaneButton>
     {{else}}

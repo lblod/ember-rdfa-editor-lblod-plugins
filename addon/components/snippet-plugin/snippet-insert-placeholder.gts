@@ -14,6 +14,7 @@ import {
 import { createSnippetPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin/nodes/snippet-placeholder';
 import SnippetListModal from '@lblod/ember-rdfa-editor-lblod-plugins/components/snippet-plugin/snippet-list/snippet-list-modal';
 import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
+import { PlusTextIcon } from '@appuniversum/ember-appuniversum/components/icons/plus-text';
 
 interface Signature {
   Args: {
@@ -63,7 +64,7 @@ export default class SnippetPluginSnippetInsertPlaceholder extends Component<Sig
   <template>
     {{#if @useInsertPaneButton}}
       <InsertPaneButton
-        @icon={{AddIcon}}
+        @icon={{PlusTextIcon}}
         disabled={{not this.placeholderNode}}
         {{on 'click' this.openModal}}
       >

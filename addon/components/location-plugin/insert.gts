@@ -41,6 +41,7 @@ import {
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin';
 import { replaceLocationCommand } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/utils/replace-location';
 import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
+import { LocationMapIcon } from '@appuniversum/ember-appuniversum/components/icons/location-map';
 
 export type CurrentLocation = Address | GlobalCoordinates | undefined;
 
@@ -326,7 +327,7 @@ export default class LocationPluginInsertComponent extends Component<Signature> 
   <template>
     {{#if @useInsertPaneButton}}
       <InsertPaneButton
-        @icon={{AddIcon}}
+        @icon={{LocationMapIcon}}
         {{on 'click' this.insertOrEditAddress}}
         disabled={{not this.canInsert}}
       >
