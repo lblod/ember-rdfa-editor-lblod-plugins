@@ -179,6 +179,18 @@ import { getCodelistActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/
 import FloatingDateContainer from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/date/floating-date-container';
 import { getPersonActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/person';
 import { lmbModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin';
+import { insertTab } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
+import { citationInsert } from '@lblod/ember-rdfa-editor-lblod-plugins/components/citation-plugin/citation-insert-entry';
+import { insertArticle } from '@lblod/ember-rdfa-editor-lblod-plugins/components/decision-plugin/insert-article-entry';
+import { lmbInsert } from '@lblod/ember-rdfa-editor-lblod-plugins/components/lmb-plugin/insert-entry';
+import { locationInsert } from '@lblod/ember-rdfa-editor-lblod-plugins/components/location-plugin/insert-entry';
+import { insertLocationPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/components/location-plugin/insert-location-placeholder-entry';
+import { lpdcInsert } from '@lblod/ember-rdfa-editor-lblod-plugins/components/lpdc-plugin/lpdc-insert-entry';
+import { insertMandateeTable } from '@lblod/ember-rdfa-editor-lblod-plugins/components/mandatee-table-plugin/insert-entry';
+import { insertPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/components/placeholder-utils-plugin/insert-entry';
+import { roadsignRegulationInsert } from '@lblod/ember-rdfa-editor-lblod-plugins/components/roadsign-regulation-plugin/insert-entry';
+import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/date/insert-entry';
+import { worshipInsert } from '@lblod/ember-rdfa-editor-lblod-plugins/components/worship-plugin/insert-entry';
 
 export default class BesluitSampleController extends Controller {
   queryParams = ['editableNodes'];
@@ -198,10 +210,16 @@ export default class BesluitSampleController extends Controller {
   FloatingDateContainer = FloatingDateContainer;
 
   @tracked editableNodes = false;
+  @tracked useNewSidebar = false;
 
   @action
   toggleEditableNodes() {
     this.editableNodes = !this.editableNodes;
+  }
+
+  @action
+  toggleUseNewSidebar(checked: boolean) {
+    this.useNewSidebar = checked;
   }
 
   @service declare importRdfaSnippet: importRdfaSnippet;
@@ -212,9 +230,52 @@ export default class BesluitSampleController extends Controller {
   );
 
   @tracked plugins;
+  @tracked sidebarTabs;
 
   constructor(owner: Owner) {
     super(owner);
+    this.sidebarTabs = [
+      insertTab({
+        intl: this.intl,
+        enableSearch: true,
+        entries: [
+          {
+            type: 'group',
+            title: 'Structures',
+            actions: [
+              insertArticle({ intl: this.intl }),
+              insertArticle({
+                intl: this.intl,
+                label: 'Insert article freely',
+                options: { insertFreely: true },
+              }),
+            ],
+          },
+          citationInsert({ config: this.config.citation }),
+          roadsignRegulationInsert({ options: this.config.roadsignRegulation }),
+          locationInsert({
+            config: this.config.location,
+            locationTypes: ['place', 'address', 'area'],
+            defaultMunicipality: 'Gent',
+            insertPlaceholder: true,
+          }),
+          insertLocationPlaceholder({
+            intl: this.intl,
+            config: this.config.location,
+            templateMode: true,
+          }),
+          insertDate({ intl: this.intl }),
+          worshipInsert({ config: this.config.worship }),
+          lmbInsert({ config: this.config.lmb }),
+          insertMandateeTable({
+            intl: this.intl,
+            defaultTag: this.config.mandateeTable.defaultTag,
+          }),
+          lpdcInsert({ config: this.config.lpdc }),
+          insertPlaceholder({ intl: this.intl }),
+        ],
+      }),
+    ];
     this.plugins = [
       firefoxCursorFix(),
       chromeHacksPlugin(),
