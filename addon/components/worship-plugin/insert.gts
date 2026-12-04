@@ -5,6 +5,7 @@ import { AddIcon } from '@appuniversum/ember-appuniversum/components/icons/add';
 import AuButton from '@appuniversum/ember-appuniversum/components/au-button';
 import { on } from '@ember/modifier';
 import t from 'ember-intl/helpers/t';
+import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 
 import { SayController } from '@lblod/ember-rdfa-editor';
 import { WorshipPluginConfig } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin';
@@ -15,6 +16,7 @@ import SearchModal from './search-modal';
 interface Args {
   controller: SayController;
   config: WorshipPluginConfig;
+  useInsertPaneButton?: boolean;
 }
 
 export default class WorshipPluginInsertComponent extends Component<Args> {
@@ -42,16 +44,22 @@ export default class WorshipPluginInsertComponent extends Component<Args> {
   }
 
   <template>
-    <li class='au-c-list__item'>
-      <AuButton
-        @icon={{AddIcon}}
-        @iconAlignment='left'
-        @skin='link'
-        {{on 'click' this.openModal}}
-      >
+    {{#if @useInsertPaneButton}}
+      <InsertPaneButton @icon={{AddIcon}} {{on 'click' this.openModal}}>
         {{t 'worship-plugin.insert.title'}}
-      </AuButton>
-    </li>
+      </InsertPaneButton>
+    {{else}}
+      <li class='au-c-list__item'>
+        <AuButton
+          @icon={{AddIcon}}
+          @iconAlignment='left'
+          @skin='link'
+          {{on 'click' this.openModal}}
+        >
+          {{t 'worship-plugin.insert.title'}}
+        </AuButton>
+      </li>
+    {{/if}}
 
     <SearchModal
       @open={{this.showModal}}
