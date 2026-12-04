@@ -16,12 +16,14 @@ import {
 import { v4 as uuidv4 } from 'uuid';
 import { getCurrentBesluitURI } from '@lblod/ember-rdfa-editor-lblod-plugins/utils/decision-utils';
 import { SRO } from '../../utils/constants';
+import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 
 import LpdcModal from './lpdc-modal';
 
 interface Args {
   controller: SayController;
   config: LpdcPluginConfig;
+  useInsertPaneButton?: boolean;
 }
 
 export default class LpdcPluginsInsertComponent extends Component<Args> {
@@ -93,17 +95,27 @@ export default class LpdcPluginsInsertComponent extends Component<Args> {
   }
 
   <template>
-    <li class='au-c-list__item'>
-      <AuButton
+    {{#if @useInsertPaneButton}}
+      <InsertPaneButton
         @icon={{AddIcon}}
-        @iconAlignment='left'
-        @skin='link'
         {{on 'click' this.openModal}}
-        @disabled={{this.isButtonDisabled}}
+        disabled={{this.isButtonDisabled}}
       >
         {{t 'lpdc-plugin.insert.title'}}
-      </AuButton>
-    </li>
+      </InsertPaneButton>
+    {{else}}
+      <li class='au-c-list__item'>
+        <AuButton
+          @icon={{AddIcon}}
+          @iconAlignment='left'
+          @skin='link'
+          {{on 'click' this.openModal}}
+          @disabled={{this.isButtonDisabled}}
+        >
+          {{t 'lpdc-plugin.insert.title'}}
+        </AuButton>
+      </li>
+    {{/if}}
 
     <LpdcModal
       @open={{this.showModal}}
