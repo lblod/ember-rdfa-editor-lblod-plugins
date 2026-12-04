@@ -8,12 +8,19 @@ import SnippetInsertRdfa from './snippet-insert-rdfa';
 
 export type SnippetInsertRdfaEntryOptions = {
   config: SnippetPluginConfig;
-  node: ResolvedPNode;
+  /** The node to insert the snippet into. */
+  node?: ResolvedPNode;
+  /**
+   * Resolve the node lazily. Use this when the node can change, for example
+   * when the entry is built once but the editor selection keeps moving.
+   */
+  getNode?: () => ResolvedPNode | undefined;
 };
 
 export const snippetInsertRdfa = ({
   config,
   node,
+  getNode,
 }: SnippetInsertRdfaEntryOptions): InsertPaneAction => ({
   type: 'action',
   keywords: ['snippet', 'fragment'],
@@ -22,6 +29,7 @@ export const snippetInsertRdfa = ({
       @controller={{@controller}}
       @config={{config}}
       @node={{node}}
+      @getNode={{getNode}}
       @useInsertPaneButton={{true}}
     />
   </template> satisfies TOC<{ Args: { controller: SayController } }>,

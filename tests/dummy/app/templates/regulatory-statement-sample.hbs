@@ -8,6 +8,7 @@
   <:content>
     <EditorContainer
       @controller={{this.controller}}
+      @useNewLayout={{this.useNewSidebar}}
       @editorOptions={{hash
         showPaper=true
         showToolbarBottom=null
@@ -68,6 +69,14 @@
                   Toggle editable nodes
                 </AuToggleSwitch>
               </div>
+              <div class='say-rdfa-toggle'>
+                <AuToggleSwitch
+                  @checked={{this.useNewSidebar}}
+                  @onChange={{this.toggleUseNewSidebar}}
+                >
+                  Use new sidebar
+                </AuToggleSwitch>
+              </div>
             </Tb.Group>
             <Plugins::HtmlEditor::Menu @controller={{container.controller}} />
           </:main>
@@ -88,124 +97,136 @@
           />
         {{/if}}
       </:default>
+      <:sidebarLeft as |container|>
+        {{#if this.useNewSidebar}}
+          <Sidebar
+            @useNew={{true}}
+            @panelPlacement='right'
+            @controller={{container.controller}}
+            @tabs={{this.sidebarTabs}}
+          />
+        {{/if}}
+      </:sidebarLeft>
       <:sidebarRight as |container|>
-        <Sidebar as |Sidebar|>
-          <Sidebar.Collapsible @title='Insert' @expandedInitially={{true}}>
-            <DocumentTitlePlugin::InsertTitleCard
-              @controller={{container.controller}}
-            />
-            <ArticleStructurePlugin::ArticleStructureCard
-              @controller={{container.controller}}
-              @options={{this.config.structure}}
-            />
-            {{#if this.activeNode}}
-              <this.SnippetInsert
+        {{#unless this.useNewSidebar}}
+          <Sidebar as |Sidebar|>
+            <Sidebar.Collapsible @title='Insert' @expandedInitially={{true}}>
+              <DocumentTitlePlugin::InsertTitleCard
                 @controller={{container.controller}}
-                @config={{this.config.snippet}}
-                @node={{this.activeNode}}
               />
-            {{/if}}
-            <TemplateCommentsPlugin::Insert
-              @controller={{container.controller}}
-            />
-            <VariablePlugin::Address::Insert
-              @controller={{container.controller}}
-              @templateMode={{true}}
-            />
-            <WorshipPlugin::Insert
-              @controller={{container.controller}}
-              @config={{this.config.worship}}
-            />
-            <SnippetPlugin::SnippetInsertPlaceholder
-              @controller={{container.controller}}
-              @config={{this.config.snippet}}
-            />
-            <LocationPlugin::Insert
-              @controller={{container.controller}}
-              @config={{this.config.location}}
-            />
-            <VariablePlugin::Marcode::Insert
-              @controller={{container.controller}}
-              @config={{this.codelistOptions}}
-            />
-          </Sidebar.Collapsible>
-          <div class='au-u-flex au-u-flex--column au-u-flex--spaced-tiny'>
-            <VariablePlugin::InsertVariableCard
-              @controller={{container.controller}}
-              @variableTypes={{this.variableTypes}}
-              @templateMode={{true}}
-            />
-            <this.StructureControlCard @controller={{container.controller}} />
-            <VariablePlugin::Address::Edit
-              @controller={{container.controller}}
-              @defaultMunicipality='Gent'
-            />
-            <VariablePlugin::Codelist::Edit
-              @controller={{container.controller}}
-              @options={{this.codelistOptions}}
-            />
-            <VariablePlugin::Date::Edit
-              @controller={{container.controller}}
-              @options={{this.dateOptions}}
-            />
-            <VariablePlugin::Location::Edit
-              @controller={{container.controller}}
-              @options={{this.locationOptions}}
-            />
-            <VariablePlugin::Person::Edit
-              @controller={{container.controller}}
-              @config={{this.config.lmb}}
-            />
-            <VariablePlugin::Autofilled::Edit
-              @controller={{container.controller}}
-            />
-            <TemplateCommentsPlugin::EditCard
-              @controller={{container.controller}}
-            />
-            <AuHr />
-            {{#if this.activeNode}}
-              <this.SnippetListSelect
-                @node={{this.activeNode}}
+              <ArticleStructurePlugin::ArticleStructureCard
                 @controller={{container.controller}}
-                @config={{this.config.snippet}}
-              />
-            {{/if}}
-            {{#if this.editableNodes}}
-              <this.VisualiserCard
-                @controller={{container.controller}}
-                @config={{this.visualizerConfig}}
-              />
-              <this.NodeControlsCard
-                @node={{this.activeNode}}
-                @controller={{container.controller}}
+                @options={{this.config.structure}}
               />
               {{#if this.activeNode}}
-                <this.RelationshipEditorCard
+                <this.SnippetInsert
+                  @controller={{container.controller}}
+                  @config={{this.config.snippet}}
                   @node={{this.activeNode}}
-                  @controller={{container.controller}}
-                  @optionGeneratorConfig={{this.optionGeneratorConfig}}
-                />
-                <this.DocImportedResourceEditorCard
-                  @controller={{container.controller}}
-                  @optionGeneratorConfig={{this.optionGeneratorConfig}}
-                />
-                <this.ImportedResourceLinkerCard
-                  @node={{this.activeNode}}
-                  @controller={{container.controller}}
-                />
-                <this.ExternalTripleEditorCard
-                  @node={{this.activeNode}}
-                  @controller={{container.controller}}
-                />
-                <this.DebugInfo @node={{this.activeNode}} />
-                <this.AttributeEditor
-                  @node={{this.activeNode}}
-                  @controller={{container.controller}}
                 />
               {{/if}}
-            {{/if}}
-          </div>
-        </Sidebar>
+              <TemplateCommentsPlugin::Insert
+                @controller={{container.controller}}
+              />
+              <VariablePlugin::Address::Insert
+                @controller={{container.controller}}
+                @templateMode={{true}}
+              />
+              <WorshipPlugin::Insert
+                @controller={{container.controller}}
+                @config={{this.config.worship}}
+              />
+              <SnippetPlugin::SnippetInsertPlaceholder
+                @controller={{container.controller}}
+                @config={{this.config.snippet}}
+              />
+              <LocationPlugin::Insert
+                @controller={{container.controller}}
+                @config={{this.config.location}}
+              />
+              <VariablePlugin::Marcode::Insert
+                @controller={{container.controller}}
+                @config={{this.codelistOptions}}
+              />
+            </Sidebar.Collapsible>
+            <div class='au-u-flex au-u-flex--column au-u-flex--spaced-tiny'>
+              <VariablePlugin::InsertVariableCard
+                @controller={{container.controller}}
+                @variableTypes={{this.variableTypes}}
+                @templateMode={{true}}
+              />
+              <this.StructureControlCard @controller={{container.controller}} />
+              <VariablePlugin::Address::Edit
+                @controller={{container.controller}}
+                @defaultMunicipality='Gent'
+              />
+              <VariablePlugin::Codelist::Edit
+                @controller={{container.controller}}
+                @options={{this.codelistOptions}}
+              />
+              <VariablePlugin::Date::Edit
+                @controller={{container.controller}}
+                @options={{this.dateOptions}}
+              />
+              <VariablePlugin::Location::Edit
+                @controller={{container.controller}}
+                @options={{this.locationOptions}}
+              />
+              <VariablePlugin::Person::Edit
+                @controller={{container.controller}}
+                @config={{this.config.lmb}}
+              />
+              <VariablePlugin::Autofilled::Edit
+                @controller={{container.controller}}
+              />
+              <TemplateCommentsPlugin::EditCard
+                @controller={{container.controller}}
+              />
+              <AuHr />
+              {{#if this.activeNode}}
+                <this.SnippetListSelect
+                  @node={{this.activeNode}}
+                  @controller={{container.controller}}
+                  @config={{this.config.snippet}}
+                />
+              {{/if}}
+              {{#if this.editableNodes}}
+                <this.VisualiserCard
+                  @controller={{container.controller}}
+                  @config={{this.visualizerConfig}}
+                />
+                <this.NodeControlsCard
+                  @node={{this.activeNode}}
+                  @controller={{container.controller}}
+                />
+                {{#if this.activeNode}}
+                  <this.RelationshipEditorCard
+                    @node={{this.activeNode}}
+                    @controller={{container.controller}}
+                    @optionGeneratorConfig={{this.optionGeneratorConfig}}
+                  />
+                  <this.DocImportedResourceEditorCard
+                    @controller={{container.controller}}
+                    @optionGeneratorConfig={{this.optionGeneratorConfig}}
+                  />
+                  <this.ImportedResourceLinkerCard
+                    @node={{this.activeNode}}
+                    @controller={{container.controller}}
+                  />
+                  <this.ExternalTripleEditorCard
+                    @node={{this.activeNode}}
+                    @controller={{container.controller}}
+                  />
+                  <this.DebugInfo @node={{this.activeNode}} />
+                  <this.AttributeEditor
+                    @node={{this.activeNode}}
+                    @controller={{container.controller}}
+                  />
+                {{/if}}
+              {{/if}}
+            </div>
+          </Sidebar>
+        {{/unless}}
       </:sidebarRight>
     </EditorContainer>
   </:content>
