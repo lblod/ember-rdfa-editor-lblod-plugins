@@ -4,6 +4,7 @@
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { tracked } from 'tracked-built-ins';
+import { cached } from '@glimmer/tracking';
 import { service } from '@ember/service';
 import IntlService from 'ember-intl/services/intl';
 
@@ -180,6 +181,7 @@ import FloatingDateContainer from '@lblod/ember-rdfa-editor-lblod-plugins/compon
 import { getPersonActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/person';
 import { lmbModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin';
 import { insertTab } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
+import { devToolsTab } from '@lblod/ember-rdfa-editor/plugins/dev-tools/tab';
 import { citationInsert } from '@lblod/ember-rdfa-editor-lblod-plugins/components/citation-plugin/citation-insert-entry';
 import { insertArticle } from '@lblod/ember-rdfa-editor-lblod-plugins/components/decision-plugin/insert-article-entry';
 import { lmbInsert } from '@lblod/ember-rdfa-editor-lblod-plugins/components/lmb-plugin/insert-entry';
@@ -210,7 +212,7 @@ export default class BesluitSampleController extends Controller {
   FloatingDateContainer = FloatingDateContainer;
 
   @tracked editableNodes = false;
-  @tracked useNewSidebar = false;
+  @tracked useNewSidebar = true;
 
   @action
   toggleEditableNodes() {
@@ -230,11 +232,10 @@ export default class BesluitSampleController extends Controller {
   );
 
   @tracked plugins;
-  @tracked sidebarTabs;
 
-  constructor(owner: Owner) {
-    super(owner);
-    this.sidebarTabs = [
+  @cached
+  get sidebarTabs() {
+    return [
       insertTab({
         intl: this.intl,
         enableSearch: true,
@@ -275,7 +276,12 @@ export default class BesluitSampleController extends Controller {
           insertPlaceholder({ intl: this.intl }),
         ],
       }),
+      devToolsTab({ optionGeneratorConfig: this.optionGeneratorConfig }),
     ];
+  }
+
+  constructor(owner: Owner) {
+    super(owner);
     this.plugins = [
       firefoxCursorFix(),
       chromeHacksPlugin(),
