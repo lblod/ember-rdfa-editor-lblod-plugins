@@ -41,7 +41,7 @@ import {
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin';
 import { replaceLocationCommand } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/utils/replace-location';
 import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
-import { LocationMapIcon } from '@appuniversum/ember-appuniversum/components/icons/location-map';
+import { LocationMapIcon } from '@lblod/ember-rdfa-editor-lblod-plugins/components/_private/appuniversum-icons';
 
 export type CurrentLocation = Address | GlobalCoordinates | undefined;
 

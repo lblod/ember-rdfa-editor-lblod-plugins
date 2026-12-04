@@ -12,7 +12,7 @@ import { WorshipPluginConfig } from '@lblod/ember-rdfa-editor-lblod-plugins/plug
 import { WorshipService } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/utils/fetchWorshipServices';
 import { insertWorshipService } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/utils/insertWorshipService';
 import SearchModal from './search-modal';
-import { UserGroupIcon } from '@appuniversum/ember-appuniversum/components/icons/user-group';
+import { UserGroupIcon } from '@lblod/ember-rdfa-editor-lblod-plugins/components/_private/appuniversum-icons';
 
 interface Args {
   controller: SayController;

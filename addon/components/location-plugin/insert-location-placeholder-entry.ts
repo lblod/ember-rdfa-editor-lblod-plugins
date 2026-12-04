@@ -4,7 +4,7 @@ import { NodeSelection } from '@lblod/ember-rdfa-editor';
 import type { InsertPaneAction } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 import type { LocationPluginConfig } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/node';
 import { replaceSelectionWithLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/_private/utils/node-utils';
-import { LocationMapIcon } from '@appuniversum/ember-appuniversum/components/icons/location-map';
+import { LocationMapIcon } from '@lblod/ember-rdfa-editor-lblod-plugins/components/_private/appuniversum-icons';
 
 export type InsertLocationPlaceholderEntryOptions = {
   intl: IntlService;

@@ -13,7 +13,7 @@ import { on } from '@ember/modifier';
 import t from 'ember-intl/helpers/t';
 import { AddIcon } from '@appuniversum/ember-appuniversum/components/icons/add';
 import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
-import { RoadIcon } from '@appuniversum/ember-appuniversum/components/icons/road';
+import { RoadIcon } from '@lblod/ember-rdfa-editor-lblod-plugins/components/_private/appuniversum-icons';
 
 const ACCEPTED_TYPES = [
   'https://data.vlaanderen.be/id/concept/BesluitType/4d8f678a-6fa4-4d5f-a2a1-80974e43bf34',

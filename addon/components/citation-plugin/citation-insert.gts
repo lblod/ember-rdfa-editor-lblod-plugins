@@ -23,7 +23,7 @@ import AuButton from '@appuniversum/ember-appuniversum/components/au-button';
 import { on } from '@ember/modifier';
 import t from 'ember-intl/helpers/t';
 import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
-import { PencilWriteIcon } from '@appuniversum/ember-appuniversum/components/icons/pencil-write';
+import { PencilWriteIcon } from '@lblod/ember-rdfa-editor-lblod-plugins/components/_private/appuniversum-icons';
 import SearchModal from './citations/search-modal';
 
 interface Args {
