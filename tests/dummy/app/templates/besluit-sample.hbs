@@ -1,269 +1,263 @@
 {{! @glint-nocheck: not typesafe yet }}
 {{! template-lint-disable no-bare-strings  }}
 {{page-title 'LBLOD Plugins - Besluit'}}
-<div {{did-insert this.setPrefixes}}>
-  <DummyContainer>
-    <:header>
-      <DebugTools @controller={{this.controller}} />
-    </:header>
-    <:content>
-      <EditorContainer
-        @controller={{this.controller}}
-        @useNewLayout={{this.useNewSidebar}}
-        @editorOptions={{hash
-          showPaper=true
-          showToolbarBottom=null
-          showSidebarLeft=true
-          showSidebarRight=true
-        }}
-      >
-        <:toolbar as |container|>
-          <ResponsiveToolbar>
-            <:main as |Tb|>
-              <Tb.Group>
-                <Toolbar::History @controller={{container.controller}} />
-              </Tb.Group>
-              <Tb.Group>
-                <Toolbar::Styling @controller={{container.controller}} />
-              </Tb.Group>
-              <Tb.Group>
-                <ConfidentialityPlugin::Toolbar
-                  @controller={{container.controller}}
-                />
-              </Tb.Group>
-              <Tb.Group>
-                <Toolbar::List @controller={{container.controller}} />
-                <Plugins::Indentation::IndentationMenu
-                  @controller={{container.controller}}
-                />
-              </Tb.Group>
-              <Tb.Group>
-                <Plugins::Link::LinkMenu @controller={{container.controller}} />
-              </Tb.Group>
-              {{#if this.supportsTables}}
-                <Tb.Group>
-                  <Plugins::Table::TableMenu
-                    @controller={{container.controller}}
-                  />
-                </Tb.Group>
-              {{/if}}
-              <Tb.Group>
-                <Plugins::Heading::HeadingMenu
-                  @controller={{container.controller}}
-                />
-              </Tb.Group>
-              <Tb.Group>
-                <Plugins::Formatting::FormattingToggle
-                  @controller={{container.controller}}
-                />
-                <div class='say-rdfa-toggle'>
-                  <AuToggleSwitch
-                    @checked={{this.editableNodes}}
-                    @onChange={{this.toggleEditableNodes}}
-                  >
-                    Toggle editable nodes
-                  </AuToggleSwitch>
-                </div>
-                <div class='say-rdfa-toggle'>
-                  <AuToggleSwitch
-                    @checked={{this.useNewSidebar}}
-                    @onChange={{this.toggleUseNewSidebar}}
-                  >
-                    Use new sidebar
-                  </AuToggleSwitch>
-                </div>
-              </Tb.Group>
-              <Plugins::HtmlEditor::Menu @controller={{container.controller}} />
-            </:main>
-            <:side>
-              <DocumentInformationModalButton
+<DummyContainer {{did-insert this.setPrefixes}}>
+  <:header>
+    <DebugTools @controller={{this.controller}} />
+  </:header>
+  <:content>
+    <EditorContainer
+      @controller={{this.controller}}
+      @useNewLayout={{this.useNewSidebar}}
+      @editorOptions={{hash
+        showPaper=true
+        showToolbarBottom=null
+        showSidebarLeft=true
+        showSidebarRight=true
+      }}
+    >
+      <:toolbar as |container|>
+        <ResponsiveToolbar>
+          <:main as |Tb|>
+            <Tb.Group>
+              <Toolbar::History @controller={{container.controller}} />
+            </Tb.Group>
+            <Tb.Group>
+              <Toolbar::Styling @controller={{container.controller}} />
+            </Tb.Group>
+            <Tb.Group>
+              <ConfidentialityPlugin::Toolbar
                 @controller={{container.controller}}
-                @besluitTypeOptions={{this.config.besluitType}}
-                @besluitTopicOptions={{this.config.besluitTopic}}
-                @besluitTargetGroupOptions={{this.config.besluitTargetGroup}}
               />
-            </:side>
-          </ResponsiveToolbar>
-        </:toolbar>
-        <:default>
-          <Editor
-            @plugins={{this.plugins}}
-            @schema={{this.schema}}
-            @nodeViews={{this.nodeViews}}
-            @rdfaEditorInit={{this.rdfaEditorInit}}
+            </Tb.Group>
+            <Tb.Group>
+              <Toolbar::List @controller={{container.controller}} />
+              <Plugins::Indentation::IndentationMenu
+                @controller={{container.controller}}
+              />
+            </Tb.Group>
+            <Tb.Group>
+              <Plugins::Link::LinkMenu @controller={{container.controller}} />
+            </Tb.Group>
+            {{#if this.supportsTables}}
+              <Tb.Group>
+                <Plugins::Table::TableMenu
+                  @controller={{container.controller}}
+                />
+              </Tb.Group>
+            {{/if}}
+            <Tb.Group>
+              <Plugins::Heading::HeadingMenu
+                @controller={{container.controller}}
+              />
+            </Tb.Group>
+            <Tb.Group>
+              <Plugins::Formatting::FormattingToggle
+                @controller={{container.controller}}
+              />
+              <div class='say-rdfa-toggle'>
+                <AuToggleSwitch
+                  @checked={{this.editableNodes}}
+                  @onChange={{this.toggleEditableNodes}}
+                >
+                  Toggle editable nodes
+                </AuToggleSwitch>
+              </div>
+              <div class='say-rdfa-toggle'>
+                <AuToggleSwitch
+                  @checked={{this.useNewSidebar}}
+                  @onChange={{this.toggleUseNewSidebar}}
+                >
+                  Use new sidebar
+                </AuToggleSwitch>
+              </div>
+            </Tb.Group>
+            <Plugins::HtmlEditor::Menu @controller={{container.controller}} />
+          </:main>
+          <:side>
+            <DocumentInformationModalButton
+              @controller={{container.controller}}
+              @besluitTypeOptions={{this.config.besluitType}}
+              @besluitTopicOptions={{this.config.besluitTopic}}
+              @besluitTargetGroupOptions={{this.config.besluitTargetGroup}}
+            />
+          </:side>
+        </ResponsiveToolbar>
+      </:toolbar>
+      <:default>
+        <Editor
+          @plugins={{this.plugins}}
+          @schema={{this.schema}}
+          @nodeViews={{this.nodeViews}}
+          @rdfaEditorInit={{this.rdfaEditorInit}}
+        />
+        {{#if this.controller}}
+          <this.ContextualActionsContainer
+            @controller={{this.controller}}
+            @getActions={{this.contextualActionGetters}}
+            @getGroups={{this.contextualGroupGetters}}
           />
-          {{#if this.controller}}
-            <this.ContextualActionsContainer
-              @controller={{this.controller}}
-              @getActions={{this.contextualActionGetters}}
-              @getGroups={{this.contextualGroupGetters}}
-            />
-            <this.FloatingDateContainer
-              @controller={{this.controller}}
-              @options={{this.dateOptions}}
-            />
-          {{/if}}
-        </:default>
-        <:sidebarRight as |container|>
-          {{#if this.useNewSidebar}}
-            <Sidebar
-              @useNew={{true}}
-              @panelPlacement='left'
-              @controller={{container.controller}}
-              @tabs={{this.sidebarTabs}}
-            />
-          {{else}}
-            <SynchronizeMandatees
-              @controller={{container.controller}}
-              @config={{this.config.mandateeTable.config}}
-            />
-            <AuButton {{on 'click' this.validateDocument}}>
-              Validate Document
-            </AuButton>
-            <Sidebar as |Sidebar|>
-              <Sidebar.Collapsible
-                @title='Structures'
-                @expandedInitially={{true}}
-              >
-                <this.InsertArticle @controller={{container.controller}} />
-                <this.InsertArticle
-                  @controller={{container.controller}}
-                  @label='Insert article freely'
-                  @options={{hash insertFreely=true}}
-                />
-              </Sidebar.Collapsible>
-              <Sidebar.Collapsible @title='Insert' @expandedInitially={{true}}>
-                <CitationPlugin::CitationInsert
-                  @controller={{container.controller}}
-                  @config={{this.config.citation}}
-                />
-                <RoadsignRegulationPlugin::RoadsignRegulationCard
-                  @controller={{container.controller}}
-                  @options={{this.config.roadsignRegulation}}
-                />
-                <StandardTemplatePlugin::Card
-                  @controller={{container.controller}}
-                  @templates={{this.standardTemplates}}
-                />
-                <LocationPlugin::Insert
-                  @controller={{container.controller}}
-                  @config={{this.config.location}}
-                  @locationTypes={{array 'place' 'address' 'area'}}
-                  @defaultMunicipality='Gent'
-                  @insertPlaceholder={{true}}
-                />
-                <LocationPlugin::InsertLocationPlaceholder
-                  @controller={{container.controller}}
-                  @templateMode={{true}}
-                  @config={{this.config.location}}
-                />
-                <VariablePlugin::Date::Insert
-                  @controller={{container.controller}}
-                />
-                <WorshipPlugin::Insert
-                  @controller={{container.controller}}
-                  @config={{this.config.worship}}
-                />
-                <LmbPlugin::Insert
-                  @controller={{container.controller}}
-                  @config={{this.config.lmb}}
-                />
-                <MandateeTablePlugin::Insert
-                  @controller={{container.controller}}
-                  @defaultTag={{this.config.mandateeTable.defaultTag}}
-                />
-                <LpdcPlugin::LpdcInsert
-                  @controller={{container.controller}}
-                  @config={{this.config.lpdc}}
-                />
-                <PlaceholderUtilsPlugin::Insert
-                  @controller={{container.controller}}
-                />
+          <this.FloatingDateContainer
+            @controller={{this.controller}}
+            @options={{this.dateOptions}}
+          />
+        {{/if}}
+      </:default>
+      <:sidebarRight as |container|>
+        {{#if this.useNewSidebar}}
+          <Sidebar
+            @useNew={{true}}
+            @panelPlacement='left'
+            @controller={{container.controller}}
+            @tabs={{this.sidebarTabs}}
+          />
+        {{else}}
+          <SynchronizeMandatees
+            @controller={{container.controller}}
+            @config={{this.config.mandateeTable.config}}
+          />
+          <AuButton {{on 'click' this.validateDocument}}>
+            Validate Document
+          </AuButton>
+          <Sidebar as |Sidebar|>
+            <Sidebar.Collapsible
+              @title='Structures'
+              @expandedInitially={{true}}
+            >
+              <this.InsertArticle @controller={{container.controller}} />
+              <this.InsertArticle
+                @controller={{container.controller}}
+                @label='Insert article freely'
+                @options={{hash insertFreely=true}}
+              />
+            </Sidebar.Collapsible>
+            <Sidebar.Collapsible @title='Insert' @expandedInitially={{true}}>
+              <CitationPlugin::CitationInsert
+                @controller={{container.controller}}
+                @config={{this.config.citation}}
+              />
+              <RoadsignRegulationPlugin::RoadsignRegulationCard
+                @controller={{container.controller}}
+                @options={{this.config.roadsignRegulation}}
+              />
+              <StandardTemplatePlugin::Card
+                @controller={{container.controller}}
+                @templates={{this.standardTemplates}}
+              />
+              <LocationPlugin::Insert
+                @controller={{container.controller}}
+                @config={{this.config.location}}
+                @locationTypes={{array 'place' 'address' 'area'}}
+                @defaultMunicipality='Gent'
+                @insertPlaceholder={{true}}
+              />
+              <LocationPlugin::InsertLocationPlaceholder
+                @controller={{container.controller}}
+                @templateMode={{true}}
+                @config={{this.config.location}}
+              />
+              <VariablePlugin::Date::Insert
+                @controller={{container.controller}}
+              />
+              <WorshipPlugin::Insert
+                @controller={{container.controller}}
+                @config={{this.config.worship}}
+              />
+              <LmbPlugin::Insert
+                @controller={{container.controller}}
+                @config={{this.config.lmb}}
+              />
+              <MandateeTablePlugin::Insert
+                @controller={{container.controller}}
+                @defaultTag={{this.config.mandateeTable.defaultTag}}
+              />
+              <LpdcPlugin::LpdcInsert
+                @controller={{container.controller}}
+                @config={{this.config.lpdc}}
+              />
+              <PlaceholderUtilsPlugin::Insert
+                @controller={{container.controller}}
+              />
 
-              </Sidebar.Collapsible>
-              <div class='au-u-flex au-u-flex--column au-u-flex--spaced-tiny'>
-                <DocumentValidationPlugin::Card
+            </Sidebar.Collapsible>
+            <div class='au-u-flex au-u-flex--column au-u-flex--spaced-tiny'>
+              <DocumentValidationPlugin::Card
+                @controller={{container.controller}}
+                @enableDeveloperInfo={{this.config.documentValidation.enableDeveloperInfo}}
+              />
+              <this.StructureControlCard @controller={{container.controller}} />
+              <DecisionPlugin::DecisionPluginCard
+                @controller={{container.controller}}
+              />
+              <CitationPlugin::CitationCard
+                @controller={{container.controller}}
+                @config={{this.config.citation}}
+              />
+              <ImportSnippetPlugin::Card @controller={{container.controller}} />
+              <MandateeTablePlugin::Configure
+                @controller={{container.controller}}
+                @supportedTags={{this.config.mandateeTable.tags}}
+              />
+              <VariablePlugin::Codelist::Edit
+                @controller={{container.controller}}
+                @options={{this.codelistOptions}}
+              />
+              <VariablePlugin::Date::Edit
+                @controller={{container.controller}}
+                @options={{this.dateOptions}}
+              />
+              <VariablePlugin::Location::Edit
+                @controller={{container.controller}}
+                @options={{this.locationOptions}}
+              />
+              <VariablePlugin::Person::Edit
+                @controller={{container.controller}}
+                @config={{this.config.lmb}}
+              />
+              <PlaceholderUtilsPlugin::Edit
+                @controller={{container.controller}}
+              />
+              <LockedPlaceholderPlugin::Insert
+                @controller={{container.controller}}
+              />
+              {{#if this.editableNodes}}
+                <this.VisualiserCard
+                  @config={{this.visualizerConfig}}
                   @controller={{container.controller}}
-                  @enableDeveloperInfo={{this.config.documentValidation.enableDeveloperInfo}}
                 />
-                <this.StructureControlCard
+                <this.NodeControlsCard
+                  @node={{this.activeNode}}
                   @controller={{container.controller}}
                 />
-                <DecisionPlugin::DecisionPluginCard
-                  @controller={{container.controller}}
-                />
-                <CitationPlugin::CitationCard
-                  @controller={{container.controller}}
-                  @config={{this.config.citation}}
-                />
-                <ImportSnippetPlugin::Card
-                  @controller={{container.controller}}
-                />
-                <MandateeTablePlugin::Configure
-                  @controller={{container.controller}}
-                  @supportedTags={{this.config.mandateeTable.tags}}
-                />
-                <VariablePlugin::Codelist::Edit
-                  @controller={{container.controller}}
-                  @options={{this.codelistOptions}}
-                />
-                <VariablePlugin::Date::Edit
-                  @controller={{container.controller}}
-                  @options={{this.dateOptions}}
-                />
-                <VariablePlugin::Location::Edit
-                  @controller={{container.controller}}
-                  @options={{this.locationOptions}}
-                />
-                <VariablePlugin::Person::Edit
-                  @controller={{container.controller}}
-                  @config={{this.config.lmb}}
-                />
-                <PlaceholderUtilsPlugin::Edit
-                  @controller={{container.controller}}
-                />
-                <LockedPlaceholderPlugin::Insert
-                  @controller={{container.controller}}
-                />
-                {{#if this.editableNodes}}
-                  <this.VisualiserCard
-                    @config={{this.visualizerConfig}}
+                {{#if this.activeNode}}
+                  <this.RelationshipEditorCard
+                    @node={{this.activeNode}}
                     @controller={{container.controller}}
+                    @optionGeneratorConfig={{this.optionGeneratorConfig}}
                   />
-                  <this.NodeControlsCard
+                  <this.DocImportedResourceEditorCard
+                    @controller={{container.controller}}
+                    @optionGeneratorConfig={{this.optionGeneratorConfig}}
+                  />
+                  <this.ImportedResourceLinkerCard
                     @node={{this.activeNode}}
                     @controller={{container.controller}}
                   />
-                  {{#if this.activeNode}}
-                    <this.RelationshipEditorCard
-                      @node={{this.activeNode}}
-                      @controller={{container.controller}}
-                      @optionGeneratorConfig={{this.optionGeneratorConfig}}
-                    />
-                    <this.DocImportedResourceEditorCard
-                      @controller={{container.controller}}
-                      @optionGeneratorConfig={{this.optionGeneratorConfig}}
-                    />
-                    <this.ImportedResourceLinkerCard
-                      @node={{this.activeNode}}
-                      @controller={{container.controller}}
-                    />
-                    <this.ExternalTripleEditorCard
-                      @node={{this.activeNode}}
-                      @controller={{container.controller}}
-                    />
-                    <this.DebugInfo @node={{this.activeNode}} />
-                    <this.AttributeEditor
-                      @node={{this.activeNode}}
-                      @controller={{container.controller}}
-                    />
-                  {{/if}}
+                  <this.ExternalTripleEditorCard
+                    @node={{this.activeNode}}
+                    @controller={{container.controller}}
+                  />
+                  <this.DebugInfo @node={{this.activeNode}} />
+                  <this.AttributeEditor
+                    @node={{this.activeNode}}
+                    @controller={{container.controller}}
+                  />
                 {{/if}}
-              </div>
-            </Sidebar>
-          {{/if}}
-        </:sidebarRight>
-      </EditorContainer>
-    </:content>
-  </DummyContainer>
-</div>
+              {{/if}}
+            </div>
+          </Sidebar>
+        {{/if}}
+      </:sidebarRight>
+    </EditorContainer>
+  </:content>
+</DummyContainer>
