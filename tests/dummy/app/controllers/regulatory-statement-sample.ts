@@ -154,15 +154,15 @@ import { getCodelistActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/
 import { getContextualActionGroups as locationActionsGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/contextual-actions';
 import { insertTab } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 import { devToolsTab } from '@lblod/ember-rdfa-editor/plugins/dev-tools/tab';
-import { insertDocumentTitle } from '@lblod/ember-rdfa-editor-lblod-plugins/components/document-title-plugin/insert-title-entry';
-import { insertArticleStructures } from '@lblod/ember-rdfa-editor-lblod-plugins/components/article-structure-plugin/article-structure-entries';
-import { insertSnippetRdfa } from '@lblod/ember-rdfa-editor-lblod-plugins/components/snippet-plugin/snippet-insert-rdfa-entry';
+import { insertDocumentTitle } from '@lblod/ember-rdfa-editor-lblod-plugins/components/document-title-plugin/insert-entry';
+import { insertArticleStructures } from '@lblod/ember-rdfa-editor-lblod-plugins/components/article-structure-plugin/insert-entries';
+import { insertSnippetRdfa } from '@lblod/ember-rdfa-editor-lblod-plugins/components/snippet-plugin/insert-snippet-rdfa-entry';
 import { insertTemplateComment } from '@lblod/ember-rdfa-editor-lblod-plugins/components/template-comments-plugin/insert-entry';
 import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/components/worship-plugin/insert-entry';
-import { insertSnippetPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/components/snippet-plugin/snippet-insert-placeholder-entry';
-import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/components/location-plugin/insert-entry';
+import { insertSnippetPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/components/snippet-plugin/insert-snippet-placeholder-entry';
+import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/components/location-plugin/insert-location-entry';
 import { insertMarcode } from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/marcode/insert-entry';
-import { insertVariableCard } from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/insert-variable-card-entry';
+import { insertVariableCard } from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/insert-entry';
 import { cached } from '@glimmer/tracking';
 
 export default class RegulatoryStatementSampleController extends Controller {
