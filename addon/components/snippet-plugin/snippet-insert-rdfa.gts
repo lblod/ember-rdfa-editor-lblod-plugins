@@ -2,6 +2,7 @@ import { isResourceNode } from '@lblod/ember-rdfa-editor/utils/node-utils';
 import Component from '@glimmer/component';
 
 import { SayController } from '@lblod/ember-rdfa-editor';
+import { getActiveEditableNode } from '@lblod/ember-rdfa-editor/plugins/editable-node';
 import {
   type SnippetListProperties,
   type SnippetPluginConfig,
@@ -16,14 +17,16 @@ interface Sig {
     controller: SayController;
     config: SnippetPluginConfig;
     node?: ResolvedPNode;
-    getNode?: () => ResolvedPNode | undefined;
     useInsertPaneButton?: boolean;
   };
 }
 
 export default class SnippetInsertRdfaComponent extends Component<Sig> {
   get node() {
-    return this.args.getNode ? this.args.getNode() : this.args.node;
+    return (
+      this.args.node ??
+      getActiveEditableNode(this.args.controller.activeEditorState)
+    );
   }
 
   get listProperties(): SnippetListProperties | undefined {

@@ -242,10 +242,7 @@ export default class RegulatoryStatementSampleController extends Controller {
               options: this.config.structure,
             }),
           },
-          insertSnippetRdfa({
-            config: this.config.snippet,
-            getNode: () => this.activeNode,
-          }),
+          insertSnippetRdfa({ config: this.config.snippet }),
           insertTemplateComment({ intl: this.intl }),
           insertWorship({ config: this.config.worship }),
           insertSnippetPlaceholder({ config: this.config.snippet }),
