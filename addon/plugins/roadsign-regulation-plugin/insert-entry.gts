@@ -3,7 +3,7 @@ import type SayController from '@lblod/ember-rdfa-editor/core/say-controller';
 import type { InsertPaneAction } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 import type { RoadsignRegulationPluginOptions } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/roadsign-regulation-plugin';
 
-import RoadsignRegulationCard from './roadsign-regulation-card';
+import RoadsignRegulationCard from '../../components/roadsign-regulation-plugin/roadsign-regulation-card';
 
 export type RoadsignRegulationInsertEntryOptions = {
   options: RoadsignRegulationPluginOptions;

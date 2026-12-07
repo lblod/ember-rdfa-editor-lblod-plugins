@@ -1,21 +1,21 @@
 import type { TOC } from '@ember/component/template-only';
 import type SayController from '@lblod/ember-rdfa-editor/core/say-controller';
 import type { InsertPaneAction } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
-import type { LmbPluginConfig } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin';
+import type { LpdcPluginConfig } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lpdc-plugin';
 
-import LmbInsert from './insert';
+import LpdcInsert from '../../components/lpdc-plugin/lpdc-insert';
 
-export type LmbInsertEntryOptions = {
-  config: LmbPluginConfig;
+export type LpdcInsertEntryOptions = {
+  config: LpdcPluginConfig;
 };
 
-export const insertLmb = ({
+export const insertLpdc = ({
   config,
-}: LmbInsertEntryOptions): InsertPaneAction => ({
+}: LpdcInsertEntryOptions): InsertPaneAction => ({
   type: 'action',
-  keywords: ['electee', 'verkozene', 'person', 'persoon', 'lmb'],
+  keywords: ['lpdc', 'product', 'dienst', 'service'],
   customComponent: <template>
-    <LmbInsert
+    <LpdcInsert
       @controller={{@controller}}
       @config={{config}}
       @useInsertPaneButton={{true}}

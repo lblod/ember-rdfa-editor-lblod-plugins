@@ -6,7 +6,7 @@ import type {
   SnippetPluginConfig,
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin';
 
-import SnippetInsert from './snippet-insert';
+import SnippetInsert from '../../components/snippet-plugin/snippet-insert';
 
 export type SnippetInsertEntryOptions = {
   config: SnippetPluginConfig;

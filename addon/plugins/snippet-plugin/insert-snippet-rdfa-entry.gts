@@ -4,7 +4,7 @@ import type { InsertPaneAction } from '@lblod/ember-rdfa-editor/plugins/insert-t
 import type { ResolvedPNode } from '@lblod/ember-rdfa-editor/utils/_private/types';
 import type { SnippetPluginConfig } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin';
 
-import SnippetInsertRdfa from './snippet-insert-rdfa';
+import SnippetInsertRdfa from '../../components/snippet-plugin/snippet-insert-rdfa';
 
 export type SnippetInsertRdfaEntryOptions = {
   config: SnippetPluginConfig;

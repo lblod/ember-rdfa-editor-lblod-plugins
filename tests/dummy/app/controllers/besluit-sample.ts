@@ -182,17 +182,17 @@ import { getPersonActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/pl
 import { lmbModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin';
 import { insertTab } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 import { devToolsTab } from '@lblod/ember-rdfa-editor/plugins/dev-tools/tab';
-import { insertCitation } from '@lblod/ember-rdfa-editor-lblod-plugins/components/citation-plugin/insert-entry';
-import { insertArticle } from '@lblod/ember-rdfa-editor-lblod-plugins/components/decision-plugin/insert-entry';
-import { insertLmb } from '@lblod/ember-rdfa-editor-lblod-plugins/components/lmb-plugin/insert-entry';
-import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/components/location-plugin/insert-location-entry';
-import { insertLocationPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/components/location-plugin/insert-location-placeholder-entry';
-import { insertLpdc } from '@lblod/ember-rdfa-editor-lblod-plugins/components/lpdc-plugin/insert-entry';
-import { insertMandateeTable } from '@lblod/ember-rdfa-editor-lblod-plugins/components/mandatee-table-plugin/insert-entry';
-import { insertPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/components/placeholder-utils-plugin/insert-entry';
-import { insertRoadsignRegulation } from '@lblod/ember-rdfa-editor-lblod-plugins/components/roadsign-regulation-plugin/insert-entry';
-import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/date/insert-entry';
-import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/components/worship-plugin/insert-entry';
+import { insertCitation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/citation-plugin/insert-entry';
+import { insertArticle } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/decision-plugin/insert-entry';
+import { insertLmb } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin/insert-entry';
+import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-entry';
+import { insertLocationPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-placeholder-entry';
+import { insertLpdc } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lpdc-plugin/insert-entry';
+import { insertMandateeTable } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/mandatee-table-plugin/insert-entry';
+import { insertPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/placeholder-utils-plugin/insert-entry';
+import { insertRoadsignRegulation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/roadsign-regulation-plugin/insert-entry';
+import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/date/insert-entry';
+import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/insert-entry';
 
 export default class BesluitSampleController extends Controller {
   queryParams = ['editableNodes'];

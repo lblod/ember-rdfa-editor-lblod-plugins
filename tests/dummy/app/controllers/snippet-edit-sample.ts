@@ -98,14 +98,14 @@ import {
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/citation-plugin';
 import { insertTab } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 import { devToolsTab } from '@lblod/ember-rdfa-editor/plugins/dev-tools/tab';
-import { insertDocumentTitle } from '@lblod/ember-rdfa-editor-lblod-plugins/components/document-title-plugin/insert-entry';
-import { insertArticleStructures } from '@lblod/ember-rdfa-editor-lblod-plugins/components/article-structure-plugin/insert-entries';
-import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/date/insert-entry';
-import { insertCitation } from '@lblod/ember-rdfa-editor-lblod-plugins/components/citation-plugin/insert-entry';
-import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/components/location-plugin/insert-location-entry';
-import { insertTemplateComment } from '@lblod/ember-rdfa-editor-lblod-plugins/components/template-comments-plugin/insert-entry';
-import { insertSnippetPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/components/snippet-plugin/insert-snippet-placeholder-entry';
-import { insertVariableCard } from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/insert-entry';
+import { insertDocumentTitle } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-title-plugin/insert-entry';
+import { insertArticleStructures } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/article-structure-plugin/insert-entries';
+import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/date/insert-entry';
+import { insertCitation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/citation-plugin/insert-entry';
+import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-entry';
+import { insertTemplateComment } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/template-comments-plugin/insert-entry';
+import { insertSnippetPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin/insert-snippet-placeholder-entry';
+import { insertVariableCard } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/insert-entry';
 import {
   editableNodePlugin,
   getActiveEditableNode,

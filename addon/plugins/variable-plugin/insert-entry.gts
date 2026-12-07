@@ -4,7 +4,7 @@ import type { InsertPaneAction } from '@lblod/ember-rdfa-editor/plugins/insert-t
 
 import InsertVariableCard, {
   type VariableConfig,
-} from './insert-variable-card';
+} from '../../components/variable-plugin/insert-variable-card';
 
 export type InsertVariableCardEntryOptions = {
   variableTypes: VariableConfig[];

@@ -3,7 +3,7 @@ import type SayController from '@lblod/ember-rdfa-editor/core/say-controller';
 import type { InsertPaneAction } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 import type { SnippetPluginConfig } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin';
 
-import SnippetInsertPlaceholder from './snippet-insert-placeholder';
+import SnippetInsertPlaceholder from '../../components/snippet-plugin/snippet-insert-placeholder';
 
 export type SnippetInsertPlaceholderEntryOptions = {
   config: SnippetPluginConfig;
