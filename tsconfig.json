@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
-    "target": "es2021",
-    "module": "es2020",
+    "target": "es2023",
+    "module": "esnext",
     "allowJs": true,
     "checkJs": false,
     "moduleResolution": "bundler",
@@ -23,6 +23,7 @@
     "rootDir": ".",
     "skipLibCheck": true,
     "experimentalDecorators": true,
+    "allowImportingTsExtensions": true,
     "paths": {
       "dummy/tests/*": ["./tests/*"],
       "dummy/*": ["./tests/dummy/app/*", "./app/*"],
@@ -44,6 +45,7 @@
     "tests/**/*",
     "types/**/*",
     "test-support/**/*",
-    "addon-test-support/**/*"
+    "addon-test-support/**/*",
+    "scripts/**/*"
   ]
 }

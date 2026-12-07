@@ -22,5 +22,7 @@ steps:
       password:
         from_secret: docker_password
 when:
-  - event: tag
-    ref: refs/tags/v*
+  event: tag
+  ref:
+    include: refs/tags/v*
+    exclude: refs/tags/v*-dev.*
