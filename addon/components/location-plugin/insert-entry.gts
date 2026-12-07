@@ -9,7 +9,7 @@ export type LocationInsertEntryOptions = Omit<
   'controller' | 'useInsertPaneButton'
 >;
 
-export const locationInsert = ({
+export const insertLocation = ({
   config,
   defaultMunicipality,
   templateMode,

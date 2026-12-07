@@ -24,7 +24,7 @@ const structureTypeKeywords: Record<StructureType, string[]> = {
   paragraph: ['paragraaf'],
 };
 
-export const articleStructureEntries = ({
+export const insertArticleStructures = ({
   intl,
   options,
 }: ArticleStructureEntriesOptions): InsertPaneAction[] => {

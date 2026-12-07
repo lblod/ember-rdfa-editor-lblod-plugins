@@ -99,12 +99,12 @@ import {
 import { insertTab } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 import { devToolsTab } from '@lblod/ember-rdfa-editor/plugins/dev-tools/tab';
 import { insertDocumentTitle } from '@lblod/ember-rdfa-editor-lblod-plugins/components/document-title-plugin/insert-title-entry';
-import { articleStructureEntries } from '@lblod/ember-rdfa-editor-lblod-plugins/components/article-structure-plugin/article-structure-entries';
+import { insertArticleStructures } from '@lblod/ember-rdfa-editor-lblod-plugins/components/article-structure-plugin/article-structure-entries';
 import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/date/insert-entry';
-import { citationInsert } from '@lblod/ember-rdfa-editor-lblod-plugins/components/citation-plugin/citation-insert-entry';
-import { locationInsert } from '@lblod/ember-rdfa-editor-lblod-plugins/components/location-plugin/insert-entry';
+import { insertCitation } from '@lblod/ember-rdfa-editor-lblod-plugins/components/citation-plugin/citation-insert-entry';
+import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/components/location-plugin/insert-entry';
 import { insertTemplateComment } from '@lblod/ember-rdfa-editor-lblod-plugins/components/template-comments-plugin/insert-entry';
-import { snippetInsertPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/components/snippet-plugin/snippet-insert-placeholder-entry';
+import { insertSnippetPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/components/snippet-plugin/snippet-insert-placeholder-entry';
 import { insertVariableCard } from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/insert-variable-card-entry';
 import {
   editableNodePlugin,
@@ -283,16 +283,16 @@ export default class SnippetEditController extends Controller {
           {
             type: 'group',
             title: 'Structures',
-            actions: articleStructureEntries({
+            actions: insertArticleStructures({
               intl: this.intl,
               options: this.config.structures,
             }),
           },
           insertDate({ intl: this.intl }),
-          citationInsert({ config: this.config.citation }),
-          locationInsert({ config: this.config.location }),
+          insertCitation({ config: this.config.citation }),
+          insertLocation({ config: this.config.location }),
           insertTemplateComment({ intl: this.intl }),
-          snippetInsertPlaceholder({ config: this.config.snippet }),
+          insertSnippetPlaceholder({ config: this.config.snippet }),
           insertVariableCard({ variableTypes: this.variableTypes }),
         ],
       }),

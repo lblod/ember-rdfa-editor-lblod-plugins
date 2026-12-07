@@ -9,7 +9,7 @@ export type SnippetInsertPlaceholderEntryOptions = {
   config: SnippetPluginConfig;
 };
 
-export const snippetInsertPlaceholder = ({
+export const insertSnippetPlaceholder = ({
   config,
 }: SnippetInsertPlaceholderEntryOptions): InsertPaneAction => ({
   type: 'action',

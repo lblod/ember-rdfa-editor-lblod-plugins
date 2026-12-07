@@ -9,7 +9,7 @@ export type CitationInsertOptions = {
   config: CitationPluginEmberComponentConfig;
 };
 
-export const citationInsert = ({
+export const insertCitation = ({
   config,
 }: CitationInsertOptions): InsertPaneAction => ({
   type: 'action',

@@ -9,7 +9,7 @@ export type LmbInsertEntryOptions = {
   config: LmbPluginConfig;
 };
 
-export const lmbInsert = ({
+export const insertLmb = ({
   config,
 }: LmbInsertEntryOptions): InsertPaneAction => ({
   type: 'action',

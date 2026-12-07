@@ -17,7 +17,7 @@ export type SnippetInsertRdfaEntryOptions = {
   getNode?: () => ResolvedPNode | undefined;
 };
 
-export const snippetInsertRdfa = ({
+export const insertSnippetRdfa = ({
   config,
   node,
   getNode,

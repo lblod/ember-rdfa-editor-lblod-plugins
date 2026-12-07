@@ -14,7 +14,7 @@ export type SnippetInsertEntryOptions = {
   allowMultipleSnippets?: boolean;
 };
 
-export const snippetInsert = ({
+export const insertSnippet = ({
   config,
   listProperties,
   allowMultipleSnippets,

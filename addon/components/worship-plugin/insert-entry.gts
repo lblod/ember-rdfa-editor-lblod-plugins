@@ -9,7 +9,7 @@ export type WorshipInsertEntryOptions = {
   config: WorshipPluginConfig;
 };
 
-export const worshipInsert = ({
+export const insertWorship = ({
   config,
 }: WorshipInsertEntryOptions): InsertPaneAction => ({
   type: 'action',

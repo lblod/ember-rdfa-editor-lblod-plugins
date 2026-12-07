@@ -155,12 +155,12 @@ import { getContextualActionGroups as locationActionsGroups } from '@lblod/ember
 import { insertTab } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 import { devToolsTab } from '@lblod/ember-rdfa-editor/plugins/dev-tools/tab';
 import { insertDocumentTitle } from '@lblod/ember-rdfa-editor-lblod-plugins/components/document-title-plugin/insert-title-entry';
-import { articleStructureEntries } from '@lblod/ember-rdfa-editor-lblod-plugins/components/article-structure-plugin/article-structure-entries';
-import { snippetInsertRdfa } from '@lblod/ember-rdfa-editor-lblod-plugins/components/snippet-plugin/snippet-insert-rdfa-entry';
+import { insertArticleStructures } from '@lblod/ember-rdfa-editor-lblod-plugins/components/article-structure-plugin/article-structure-entries';
+import { insertSnippetRdfa } from '@lblod/ember-rdfa-editor-lblod-plugins/components/snippet-plugin/snippet-insert-rdfa-entry';
 import { insertTemplateComment } from '@lblod/ember-rdfa-editor-lblod-plugins/components/template-comments-plugin/insert-entry';
-import { worshipInsert } from '@lblod/ember-rdfa-editor-lblod-plugins/components/worship-plugin/insert-entry';
-import { snippetInsertPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/components/snippet-plugin/snippet-insert-placeholder-entry';
-import { locationInsert } from '@lblod/ember-rdfa-editor-lblod-plugins/components/location-plugin/insert-entry';
+import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/components/worship-plugin/insert-entry';
+import { insertSnippetPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/components/snippet-plugin/snippet-insert-placeholder-entry';
+import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/components/location-plugin/insert-entry';
 import { insertMarcode } from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/marcode/insert-entry';
 import { insertVariableCard } from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/insert-variable-card-entry';
 import { cached } from '@glimmer/tracking';
@@ -237,19 +237,19 @@ export default class RegulatoryStatementSampleController extends Controller {
           {
             type: 'group',
             title: 'Structures',
-            actions: articleStructureEntries({
+            actions: insertArticleStructures({
               intl: this.intl,
               options: this.config.structure,
             }),
           },
-          snippetInsertRdfa({
+          insertSnippetRdfa({
             config: this.config.snippet,
             getNode: () => this.activeNode,
           }),
           insertTemplateComment({ intl: this.intl }),
-          worshipInsert({ config: this.config.worship }),
-          snippetInsertPlaceholder({ config: this.config.snippet }),
-          locationInsert({ config: this.config.location }),
+          insertWorship({ config: this.config.worship }),
+          insertSnippetPlaceholder({ config: this.config.snippet }),
+          insertLocation({ config: this.config.location }),
           insertMarcode({ intl: this.intl }),
           insertVariableCard({
             variableTypes: this.variableTypes,

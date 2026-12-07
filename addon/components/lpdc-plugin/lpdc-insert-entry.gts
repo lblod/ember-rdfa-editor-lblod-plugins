@@ -9,7 +9,7 @@ export type LpdcInsertEntryOptions = {
   config: LpdcPluginConfig;
 };
 
-export const lpdcInsert = ({
+export const insertLpdc = ({
   config,
 }: LpdcInsertEntryOptions): InsertPaneAction => ({
   type: 'action',

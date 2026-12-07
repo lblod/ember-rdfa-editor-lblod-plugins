@@ -9,7 +9,7 @@ export type RoadsignRegulationInsertEntryOptions = {
   options: RoadsignRegulationPluginOptions;
 };
 
-export const roadsignRegulationInsert = ({
+export const insertRoadsignRegulation = ({
   options,
 }: RoadsignRegulationInsertEntryOptions): InsertPaneAction => ({
   type: 'action',
