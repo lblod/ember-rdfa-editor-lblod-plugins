@@ -2,6 +2,9 @@ import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { AddIcon } from '@appuniversum/ember-appuniversum/components/icons/add';
+import { on } from '@ember/modifier';
+import t from 'ember-intl/helpers/t';
+import AuButton from '@appuniversum/ember-appuniversum/components/au-button';
 
 import { SayController } from '@lblod/ember-rdfa-editor';
 import { sayDataFactory } from '@lblod/ember-rdfa-editor/core/say-data-factory';
@@ -13,15 +16,17 @@ import {
 import { v4 as uuidv4 } from 'uuid';
 import { getCurrentBesluitURI } from '@lblod/ember-rdfa-editor-lblod-plugins/utils/decision-utils';
 import { SRO } from '../../utils/constants';
+import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
+
+import LpdcModal from './lpdc-modal';
 
 interface Args {
   controller: SayController;
   config: LpdcPluginConfig;
+  useInsertPaneButton?: boolean;
 }
 
 export default class LpdcPluginsInsertComponent extends Component<Args> {
-  AddIcon = AddIcon;
-
   @tracked showModal = false;
 
   get controller() {
@@ -88,4 +93,35 @@ export default class LpdcPluginsInsertComponent extends Component<Args> {
 
     this.closeModal();
   }
+
+  <template>
+    {{#if @useInsertPaneButton}}
+      <InsertPaneButton
+        @icon={{AddIcon}}
+        {{on 'click' this.openModal}}
+        disabled={{this.isButtonDisabled}}
+      >
+        {{t 'lpdc-plugin.insert.title'}}
+      </InsertPaneButton>
+    {{else}}
+      <li class='au-c-list__item'>
+        <AuButton
+          @icon={{AddIcon}}
+          @iconAlignment='left'
+          @skin='link'
+          {{on 'click' this.openModal}}
+          @disabled={{this.isButtonDisabled}}
+        >
+          {{t 'lpdc-plugin.insert.title'}}
+        </AuButton>
+      </li>
+    {{/if}}
+
+    <LpdcModal
+      @open={{this.showModal}}
+      @closeModal={{this.closeModal}}
+      @config={{@config}}
+      @onLpdcInsert={{this.onLpdcInsert}}
+    />
+  </template>
 }

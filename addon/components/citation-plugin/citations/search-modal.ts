@@ -39,8 +39,10 @@ function getISODate(date: Option<Date>): string | null {
 }
 
 interface Args {
-  selectedLegalDocument: LegalDocument;
+  open: boolean;
+  selectedLegalDocument?: LegalDocument;
   legislationTypeUri: string;
+  selectLegislationType: (type: string) => void;
   text: string;
   insertLegalDocumentCitation: (legalDocument: LegalDocument) => void;
   insertArticleCitation: (

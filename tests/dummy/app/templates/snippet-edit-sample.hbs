@@ -1,115 +1,128 @@
 {{! @glint-nocheck: not typesafe yet }}
 {{! template-lint-disable no-bare-strings  }}
 {{page-title 'LBLOD Plugins - Edit Snippet'}}
-<div {{did-insert this.setPrefixes}}>
-  <DummyContainer>
-    <:header>
-      <DebugTools @controller={{this.controller}} />
-    </:header>
-    <:content>
-      <EditorContainer
-        @controller={{this.controller}}
-        @editorOptions={{hash
-          showPaper=true
-          showToolbarBottom=null
-          showSidebarLeft=true
-          showSidebarRight=true
-        }}
-      >
-        <:toolbar as |container|>
-          <ResponsiveToolbar>
-            <:main as |Tb|>
-              <Tb.Group>
-                <Toolbar::History @controller={{container.controller}} />
-              </Tb.Group>
-              <Tb.Group>
-                <Plugins::TextStyle::Bold
-                  @controller={{container.controller}}
-                />
-                <Plugins::TextStyle::Italic
-                  @controller={{container.controller}}
-                />
-                <Plugins::TextStyle::Strikethrough
-                  @controller={{container.controller}}
-                />
-                <Plugins::TextStyle::Underline
-                  @controller={{container.controller}}
-                />
-                <Plugins::TextStyle::Subscript
-                  @controller={{container.controller}}
-                />
-                <Plugins::TextStyle::Superscript
-                  @controller={{container.controller}}
-                />
-                <Plugins::TextStyle::Highlight
-                  @controller={{container.controller}}
-                  @defaultColor='#FFEA00'
-                />
-                <Plugins::TextStyle::Color
-                  @controller={{container.controller}}
-                  @defaultColor='#000000'
-                />
-              </Tb.Group>
-              <Tb.Group>
-                <Plugins::List::Unordered
-                  @controller={{container.controller}}
-                />
-                <Plugins::List::Ordered @controller={{container.controller}} />
-                <Plugins::Indentation::IndentationMenu
-                  @controller={{container.controller}}
-                />
-              </Tb.Group>
-              <Tb.Group>
-                <Plugins::Link::LinkMenu @controller={{container.controller}} />
-                <Plugins::Image::InsertMenu
-                  @controller={{container.controller}}
-                />
-                <GenericRdfaVariable::InsertMenu
-                  @controller={{container.controller}}
-                />
-              </Tb.Group>
-              <Tb.Group>
-                <Plugins::Table::TableMenu
-                  @controller={{container.controller}}
-                />
-              </Tb.Group>
-              <Tb.Group>
-                <Plugins::Heading::HeadingMenu
-                  @controller={{container.controller}}
-                />
-              </Tb.Group>
-              <Tb.Group>
-                <Plugins::Alignment::AlignmentMenu
-                  @controller={{container.controller}}
-                />
-              </Tb.Group>
-              <Tb.Spacer />
-              <Tb.Group>
-                <TableOfContentsPlugin::ToolbarButton
-                  @controller={{container.controller}}
-                />
-                <div class='say-rdfa-toggle'>
-                  <AuToggleSwitch
-                    @checked={{this.editableNodes}}
-                    @onChange={{this.toggleEditableNodes}}
-                  >
-                    Toggle editable nodes
-                  </AuToggleSwitch>
-                </div>
-              </Tb.Group>
-              <Plugins::HtmlEditor::Menu @controller={{container.controller}} />
-            </:main>
-          </ResponsiveToolbar>
-        </:toolbar>
-        <:default>
-          <Editor
-            @plugins={{this.plugins}}
-            @schema={{this.schema}}
-            @nodeViews={{this.nodeViews}}
-            @rdfaEditorInit={{this.rdfaEditorInit}}
+<DummyContainer {{did-insert this.setPrefixes}}>
+  <:header>
+    <DebugTools @controller={{this.controller}} />
+  </:header>
+  <:content>
+    <EditorContainer
+      @controller={{this.controller}}
+      @useNewLayout={{this.useNewSidebar}}
+      @editorOptions={{hash
+        showPaper=true
+        showToolbarBottom=null
+        showSidebarLeft=true
+        showSidebarRight=true
+      }}
+    >
+      <:toolbar as |container|>
+        <ResponsiveToolbar>
+          <:main as |Tb|>
+            <Tb.Group>
+              <Toolbar::History @controller={{container.controller}} />
+            </Tb.Group>
+            <Tb.Group>
+              <Plugins::TextStyle::Bold @controller={{container.controller}} />
+              <Plugins::TextStyle::Italic
+                @controller={{container.controller}}
+              />
+              <Plugins::TextStyle::Strikethrough
+                @controller={{container.controller}}
+              />
+              <Plugins::TextStyle::Underline
+                @controller={{container.controller}}
+              />
+              <Plugins::TextStyle::Subscript
+                @controller={{container.controller}}
+              />
+              <Plugins::TextStyle::Superscript
+                @controller={{container.controller}}
+              />
+              <Plugins::TextStyle::Highlight
+                @controller={{container.controller}}
+                @defaultColor='#FFEA00'
+              />
+              <Plugins::TextStyle::Color
+                @controller={{container.controller}}
+                @defaultColor='#000000'
+              />
+            </Tb.Group>
+            <Tb.Group>
+              <Plugins::List::Unordered @controller={{container.controller}} />
+              <Plugins::List::Ordered @controller={{container.controller}} />
+              <Plugins::Indentation::IndentationMenu
+                @controller={{container.controller}}
+              />
+            </Tb.Group>
+            <Tb.Group>
+              <Plugins::Link::LinkMenu @controller={{container.controller}} />
+              <Plugins::Image::InsertMenu
+                @controller={{container.controller}}
+              />
+              <GenericRdfaVariable::InsertMenu
+                @controller={{container.controller}}
+              />
+            </Tb.Group>
+            <Tb.Group>
+              <Plugins::Table::TableMenu @controller={{container.controller}} />
+            </Tb.Group>
+            <Tb.Group>
+              <Plugins::Heading::HeadingMenu
+                @controller={{container.controller}}
+              />
+            </Tb.Group>
+            <Tb.Group>
+              <Plugins::Alignment::AlignmentMenu
+                @controller={{container.controller}}
+              />
+            </Tb.Group>
+            <Tb.Spacer />
+            <Tb.Group>
+              <TableOfContentsPlugin::ToolbarButton
+                @controller={{container.controller}}
+              />
+              <div class='say-rdfa-toggle'>
+                <AuToggleSwitch
+                  @checked={{this.editableNodes}}
+                  @onChange={{this.toggleEditableNodes}}
+                >
+                  Toggle editable nodes
+                </AuToggleSwitch>
+              </div>
+              <div class='say-rdfa-toggle'>
+                <AuToggleSwitch
+                  @checked={{this.useNewSidebar}}
+                  @onChange={{this.toggleUseNewSidebar}}
+                >
+                  Use new sidebar
+                </AuToggleSwitch>
+              </div>
+            </Tb.Group>
+            <Plugins::HtmlEditor::Menu @controller={{container.controller}} />
+          </:main>
+        </ResponsiveToolbar>
+      </:toolbar>
+      <:default>
+        <Editor
+          @plugins={{this.plugins}}
+          @schema={{this.schema}}
+          @nodeViews={{this.nodeViews}}
+          @rdfaEditorInit={{this.rdfaEditorInit}}
+        />
+      </:default>
+      <:sidebarLeft as |container|>
+        {{#if this.useNewSidebar}}
+          <Sidebar
+            @useNew={{true}}
+            @panelPlacement='right'
+            @controller={{container.controller}}
+            @tabs={{this.sidebarTabs}}
           />
-        </:default>
-        <:sidebarRight as |container|>
+        {{/if}}
+      </:sidebarLeft>
+      <:sidebarRight as |container|>
+        {{#unless this.useNewSidebar}}
           <Sidebar as |Sidebar|>
             <Sidebar.Collapsible @title='Insert'>
               <DocumentTitlePlugin::InsertTitleCard
@@ -216,8 +229,8 @@
               {{/if}}
             </div>
           </Sidebar>
-        </:sidebarRight>
-      </EditorContainer>
-    </:content>
-  </DummyContainer>
-</div>
+        {{/unless}}
+      </:sidebarRight>
+    </EditorContainer>
+  </:content>
+</DummyContainer>

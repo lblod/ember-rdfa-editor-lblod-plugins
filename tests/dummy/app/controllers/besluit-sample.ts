@@ -4,6 +4,7 @@
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { tracked } from 'tracked-built-ins';
+import { cached } from '@glimmer/tracking';
 import { service } from '@ember/service';
 import IntlService from 'ember-intl/services/intl';
 
@@ -179,6 +180,19 @@ import { getCodelistActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/
 import FloatingDateContainer from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/date/floating-date-container';
 import { getPersonActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/person';
 import { lmbModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin';
+import { insertTab } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
+import { devToolsTab } from '@lblod/ember-rdfa-editor/plugins/dev-tools/tab';
+import { insertCitation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/citation-plugin/insert-entry';
+import { insertArticle } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/decision-plugin/insert-entry';
+import { insertLmb } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin/insert-entry';
+import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-entry';
+import { insertLocationPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-placeholder-entry';
+import { insertLpdc } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lpdc-plugin/insert-entry';
+import { insertMandateeTable } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/mandatee-table-plugin/insert-entry';
+import { insertPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/placeholder-utils-plugin/insert-entry';
+import { insertRoadsignRegulation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/roadsign-regulation-plugin/insert-entry';
+import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/date/insert-entry';
+import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/insert-entry';
 
 export default class BesluitSampleController extends Controller {
   queryParams = ['editableNodes'];
@@ -198,10 +212,16 @@ export default class BesluitSampleController extends Controller {
   FloatingDateContainer = FloatingDateContainer;
 
   @tracked editableNodes = false;
+  @tracked useNewSidebar = true;
 
   @action
   toggleEditableNodes() {
     this.editableNodes = !this.editableNodes;
+  }
+
+  @action
+  toggleUseNewSidebar(checked: boolean) {
+    this.useNewSidebar = checked;
   }
 
   @service declare importRdfaSnippet: importRdfaSnippet;
@@ -212,6 +232,53 @@ export default class BesluitSampleController extends Controller {
   );
 
   @tracked plugins;
+
+  @cached
+  get sidebarTabs() {
+    return [
+      insertTab({
+        intl: this.intl,
+        enableSearch: true,
+        entries: [
+          {
+            type: 'group',
+            title: 'Structures',
+            actions: [
+              insertArticle({ intl: this.intl }),
+              insertArticle({
+                intl: this.intl,
+                label: 'Insert article freely',
+                options: { insertFreely: true },
+              }),
+            ],
+          },
+          insertCitation({ config: this.config.citation }),
+          insertRoadsignRegulation({ options: this.config.roadsignRegulation }),
+          insertLocation({
+            config: this.config.location,
+            locationTypes: ['place', 'address', 'area'],
+            defaultMunicipality: 'Gent',
+            insertPlaceholder: true,
+          }),
+          insertLocationPlaceholder({
+            intl: this.intl,
+            config: this.config.location,
+            templateMode: true,
+          }),
+          insertDate({ intl: this.intl }),
+          insertWorship({ config: this.config.worship }),
+          insertLmb({ config: this.config.lmb }),
+          insertMandateeTable({
+            intl: this.intl,
+            defaultTag: this.config.mandateeTable.defaultTag,
+          }),
+          insertLpdc({ config: this.config.lpdc }),
+          insertPlaceholder({ intl: this.intl }),
+        ],
+      }),
+      devToolsTab({ optionGeneratorConfig: this.optionGeneratorConfig }),
+    ];
+  }
 
   constructor(owner: Owner) {
     super(owner);

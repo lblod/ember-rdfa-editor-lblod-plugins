@@ -177,8 +177,8 @@ importers:
         specifier: ^1.9.0
         version: 1.9.0
       '@lblod/ember-rdfa-editor':
-        specifier: 13.20.0
-        version: 13.20.0(d2135c3094cd670a8b116b0ebf1bd8cc)
+        specifier: ^13.21.0
+        version: 13.21.0(f4ccee927be7c5bddc8133371ea89b88)
       '@rdfjs/to-ntriples':
         specifier: ^3.0.1
         version: 3.0.1
@@ -2036,8 +2036,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lblod/ember-rdfa-editor@13.20.0':
-    resolution: {integrity: sha512-qQf8zoxjmdgi7XJZAehBthXHlzOSBhWXsV4JEdwSZCr/JnrvEbDBONpTzioI56Q2Ey8/M9uEUu1I8N4BriPlsg==}
+  '@lblod/ember-rdfa-editor@13.21.0':
+    resolution: {integrity: sha512-jVxeKUhNU6AOVRSxF3zap8nSPh5zk6v+AkDSGXWl1zjG7Q4xY/F9QoZMuT2JvVzTNd1KBjnF+5iRyWOkVDR7CA==}
     peerDependencies:
       '@appuniversum/ember-appuniversum': ^3.11.0 || ^4.2.1
       '@ember/test-helpers': ^2.9.4 || ^3.2.1 || ^4.0.2 || ^5.0.0
@@ -6637,8 +6637,8 @@ packages:
     resolution: {integrity: sha512-+XRlFseT8B3L9KyjxxLjfXSLMuErKDsd8DBNrsaxoViABMEZlOSCstwmw0qpoFX3+U6yWU1yhLudAe6/lETGGA==}
     engines: {node: '>=0.12'}
 
-  iter-tools@7.5.4:
-    resolution: {integrity: sha512-87ZdQS5L48py+tEw71VfvELwoc1aqWGO1l7mZrIG6wjWZ4/d/eXTpWalbBlPDwibfnxih47xhdP8Q1GFBGPPJg==}
+  iter-tools-es@7.5.4:
+    resolution: {integrity: sha512-Of+EJp3cTuxdYmt/bidzODOuhH/MbHBJf9nK21dqlO6hyPjKYzhw0lnZlDYfOzZ2baL5NwnsICC6mccV+CNRPg==}
 
   iterate-iterator@1.0.2:
     resolution: {integrity: sha512-t91HubM4ZDQ70M9wqp+pcNpu8OyJ9UAtXntT/Bcsvp5tZMnz9vRa+IunKXeI8AnfZMTv0jNuVEmGeLSMjVvfPw==}
@@ -13405,7 +13405,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@lblod/ember-rdfa-editor@13.20.0(d2135c3094cd670a8b116b0ebf1bd8cc)':
+  '@lblod/ember-rdfa-editor@13.21.0(f4ccee927be7c5bddc8133371ea89b88)':
     dependencies:
       '@appuniversum/ember-appuniversum': 4.2.2(@babel/core@7.26.0)(@ember/test-helpers@3.3.1(@babel/core@7.26.0)(@glint/template@1.9.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0)(supports-color@8.1.1))(@glint/template@1.9.0)(rsvp@4.8.5)(webpack@5.97.1))(webpack@5.97.1))(@glimmer/component@1.1.2(@babel/core@7.26.0)(supports-color@8.1.1))(@glint/template@1.9.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0)(supports-color@8.1.1))(@glint/template@1.9.0)(rsvp@4.8.5)(webpack@5.97.1))(tracked-built-ins@4.1.0(@babel/core@7.26.0))
       '@codemirror/commands': 6.10.3
@@ -13449,12 +13449,12 @@ snapshots:
       ember-template-imports: 4.4.0
       ember-truth-helpers: 5.0.0
       ember-velcro: 2.2.0(ember-modifier@4.2.2(@babel/core@7.26.0))(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0)(supports-color@8.1.1))(@glint/template@1.9.0)(rsvp@4.8.5)(webpack@5.97.1))
-      iter-tools: 7.5.4
+      iter-tools: iter-tools-es@7.5.4
       js-beautify: 1.15.4
       libphonenumber-js: 1.12.40
       linkifyjs: 4.3.2
       mdn-polyfills: 5.20.0
-      mongoose: 8.23.0(socks@2.8.3)(supports-color@8.1.1)
+      mongoose: 8.23.0(socks@2.8.3)
       n3: 2.0.3
       prosemirror-commands: 1.7.1
       prosemirror-dropcursor: 1.8.2
@@ -18938,7 +18938,7 @@ snapshots:
       is-type: 0.0.1
       lodash.debounce: 3.1.1
       lodash.flatten: 3.0.2
-      minimatch: 3.1.2
+      minimatch: 3.1.5
 
   fixturify-project@1.10.0:
     dependencies:
@@ -20037,9 +20037,7 @@ snapshots:
       editions: 2.3.1
       textextensions: 2.6.0
 
-  iter-tools@7.5.4:
-    dependencies:
-      '@babel/runtime': 7.24.7
+  iter-tools-es@7.5.4: {}
 
   iterate-iterator@1.0.2: {}
 
@@ -20833,7 +20831,7 @@ snapshots:
   matcher-collection@2.0.1:
     dependencies:
       '@types/minimatch': 3.0.5
-      minimatch: 3.1.2
+      minimatch: 3.1.5
 
   math-intrinsics@1.1.0: {}
 
@@ -21205,13 +21203,13 @@ snapshots:
     optionalDependencies:
       socks: 2.8.3
 
-  mongoose@8.23.0(socks@2.8.3)(supports-color@8.1.1):
+  mongoose@8.23.0(socks@2.8.3):
     dependencies:
       bson: 6.10.4
       kareem: 2.6.3
       mongodb: 6.20.0(socks@2.8.3)
       mpath: 0.9.0
-      mquery: 5.0.0(supports-color@8.1.1)
+      mquery: 5.0.0
       ms: 2.1.3
       sift: 17.1.3
     transitivePeerDependencies:
@@ -21236,7 +21234,7 @@ snapshots:
 
   mpath@0.9.0: {}
 
-  mquery@5.0.0(supports-color@8.1.1):
+  mquery@5.0.0:
     dependencies:
       debug: 4.4.3(supports-color@8.1.1)
     transitivePeerDependencies:

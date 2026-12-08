@@ -19,15 +19,20 @@ import { findParentNode } from '@curvenote/prosemirror-utils';
 import { Article } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/citation-plugin/utils/article';
 import { LegalDocument } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/citation-plugin/utils/legal-documents';
 import { AddIcon } from '@appuniversum/ember-appuniversum/components/icons/add';
+import AuButton from '@appuniversum/ember-appuniversum/components/au-button';
+import { on } from '@ember/modifier';
+import t from 'ember-intl/helpers/t';
+import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
+import { PencilWriteIcon } from '@lblod/ember-rdfa-editor-lblod-plugins/components/_private/appuniversum-icons';
+import SearchModal from './citations/search-modal';
 
 interface Args {
   controller: SayController;
   config: CitationPluginEmberComponentConfig;
+  useInsertPaneButton?: boolean;
 }
 
 export default class EditorPluginsCitationInsertComponent extends Component<Args> {
-  AddIcon = AddIcon;
-
   @tracked showModal = false;
   @tracked legislationTypeUri = LEGISLATION_TYPES.decreet;
   @tracked text = '';
@@ -164,4 +169,39 @@ export default class EditorPluginsCitationInsertComponent extends Component<Args
       { view: this.controller.mainEditorView },
     );
   }
+
+  <template>
+    {{#if @useInsertPaneButton}}
+      <InsertPaneButton
+        @icon={{PencilWriteIcon}}
+        disabled={{this.disableInsert}}
+        {{on 'click' this.openModal}}
+      >
+        {{t 'citaten-plugin.insert.title'}}
+      </InsertPaneButton>
+    {{else}}
+      <li class='au-c-list__item'>
+        <AuButton
+          @icon={{AddIcon}}
+          @iconAlignment='left'
+          @skin='link'
+          @disabled={{this.disableInsert}}
+          {{on 'click' this.openModal}}
+        >
+          {{t 'citaten-plugin.insert.title'}}
+        </AuButton>
+      </li>
+    {{/if}}
+
+    <SearchModal
+      @open={{this.showModal}}
+      @closeModal={{this.closeModal}}
+      @insertLegalDocumentCitation={{this.insertLegalDocumentCitation}}
+      @insertArticleCitation={{this.insertArticleCitation}}
+      @legislationTypeUri={{this.selectedLegislationTypeUri}}
+      @selectLegislationType={{this.selectLegislationType}}
+      @text={{this.text}}
+      @config={{this.config}}
+    />
+  </template>
 }

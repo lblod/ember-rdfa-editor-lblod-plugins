@@ -40,6 +40,8 @@ import {
   openLocationModal,
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin';
 import { replaceLocationCommand } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/utils/replace-location';
+import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
+import { LocationMapIcon } from '@lblod/ember-rdfa-editor-lblod-plugins/components/_private/appuniversum-icons';
 
 export type CurrentLocation = Address | GlobalCoordinates | undefined;
 
@@ -60,7 +62,7 @@ function updateFromNode<T extends Address | Place | Area, R>(
   };
 }
 
-interface Signature {
+export interface Signature {
   Args: {
     controller: SayController;
     config: LocationPluginConfig;
@@ -72,8 +74,9 @@ interface Signature {
      * has settled
      */
     insertPlaceholder?: boolean;
+    useInsertPaneButton?: boolean;
   };
-  Element: HTMLLIElement;
+  Element: HTMLButtonElement | HTMLLIElement;
 }
 
 export default class LocationPluginInsertComponent extends Component<Signature> {
@@ -322,21 +325,35 @@ export default class LocationPluginInsertComponent extends Component<Signature> 
   }
 
   <template>
-    <li class='au-c-list__item' ...attributes>
-      <AuButton
-        @icon={{AddIcon}}
-        @iconAlignment='left'
-        @skin='link'
+    {{#if @useInsertPaneButton}}
+      <InsertPaneButton
+        @icon={{LocationMapIcon}}
         {{on 'click' this.insertOrEditAddress}}
-        @disabled={{not this.canInsert}}
+        disabled={{not this.canInsert}}
       >
         {{#if this.selectedLocationNode}}
           {{t 'location-plugin.modal.edit'}}
         {{else}}
           {{t 'location-plugin.modal.insert'}}
         {{/if}}
-      </AuButton>
-    </li>
+      </InsertPaneButton>
+    {{else}}
+      <li class='au-c-list__item' ...attributes>
+        <AuButton
+          @icon={{AddIcon}}
+          @iconAlignment='left'
+          @skin='link'
+          {{on 'click' this.insertOrEditAddress}}
+          @disabled={{not this.canInsert}}
+        >
+          {{#if this.selectedLocationNode}}
+            {{t 'location-plugin.modal.edit'}}
+          {{else}}
+            {{t 'location-plugin.modal.insert'}}
+          {{/if}}
+        </AuButton>
+      </li>
+    {{/if}}
     <AuModal
       class='location-modal'
       @modalOpen={{this.modalOpen}}

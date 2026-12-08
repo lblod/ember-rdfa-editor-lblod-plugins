@@ -2,6 +2,7 @@ import { isResourceNode } from '@lblod/ember-rdfa-editor/utils/node-utils';
 import Component from '@glimmer/component';
 
 import { SayController } from '@lblod/ember-rdfa-editor';
+import { getActiveEditableNode } from '@lblod/ember-rdfa-editor/plugins/editable-node';
 import {
   type SnippetListProperties,
   type SnippetPluginConfig,
@@ -15,13 +16,25 @@ interface Sig {
   Args: {
     controller: SayController;
     config: SnippetPluginConfig;
-    node: ResolvedPNode;
+    node?: ResolvedPNode;
+    useInsertPaneButton?: boolean;
   };
 }
 
 export default class SnippetInsertRdfaComponent extends Component<Sig> {
+  get node() {
+    return (
+      this.args.node ??
+      getActiveEditableNode(this.args.controller.activeEditorState)
+    );
+  }
+
   get listProperties(): SnippetListProperties | undefined {
-    const activeNode = this.args.node.value;
+    const node = this.node;
+    if (!node) {
+      return undefined;
+    }
+    const activeNode = node.value;
     const listUris = getSnippetListUrisFromNode(activeNode);
 
     if (listUris.length > 0) {
@@ -32,13 +45,13 @@ export default class SnippetInsertRdfaComponent extends Component<Sig> {
       };
     }
 
-    if (this.args.node.pos < 0) {
+    if (node.pos < 0) {
       return undefined;
     }
 
     // If active node isn't a snippet list, go up until we find one
     const doc = this.args.controller.mainEditorState.doc;
-    const pos = doc.resolve(this.args.node.pos);
+    const pos = doc.resolve(node.pos);
     let parentNode = findParentNodeClosestToPos(pos, (node) =>
       isResourceNode(node),
     );
@@ -63,7 +76,7 @@ export default class SnippetInsertRdfaComponent extends Component<Sig> {
   }
 
   get allowMultipleSnippets() {
-    return this.args.node.value.attrs.allowMultipleSnippets as boolean;
+    return this.node?.value.attrs.allowMultipleSnippets as boolean;
   }
 
   <template>
@@ -72,6 +85,7 @@ export default class SnippetInsertRdfaComponent extends Component<Sig> {
       @controller={{@controller}}
       @listProperties={{this.listProperties}}
       @allowMultipleSnippets={{this.allowMultipleSnippets}}
+      @useInsertPaneButton={{@useInsertPaneButton}}
     />
   </template>
 }

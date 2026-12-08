@@ -1,6 +1,7 @@
 import Controller from '@ember/controller';
 import applyDevTools from 'prosemirror-dev-tools';
 import { action } from '@ember/object';
+import { cached } from '@glimmer/tracking';
 import { service } from '@ember/service';
 import { tracked } from 'tracked-built-ins';
 import { EditorState, PNode, SayController } from '@lblod/ember-rdfa-editor';
@@ -36,10 +37,7 @@ import {
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/table-of-contents-plugin/nodes';
 import { unwrap } from '@lblod/ember-rdfa-editor-lblod-plugins/utils/option';
 import { NodeViewConstructor } from '@lblod/ember-rdfa-editor';
-import {
-  STRUCTURE_NODES,
-  STRUCTURE_SPECS,
-} from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/article-structure-plugin/structures';
+import { STRUCTURE_NODES } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/article-structure-plugin/structures';
 import IntlService from 'ember-intl/services/intl';
 import {
   bulletListWithConfig,
@@ -95,9 +93,19 @@ import RelationshipEditorCard from '@lblod/ember-rdfa-editor/components/_private
 import { documentConfig } from '@lblod/ember-rdfa-editor/components/_private/relationship-editor/configs';
 import SnippetListSelect from '@lblod/ember-rdfa-editor-lblod-plugins/components/snippet-plugin/snippet-list-select';
 import {
-  CitationPluginConfig,
+  CitationPluginEmberComponentConfig,
   citationPlugin,
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/citation-plugin';
+import { insertTab } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
+import { devToolsTab } from '@lblod/ember-rdfa-editor/plugins/dev-tools/tab';
+import { insertDocumentTitle } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-title-plugin/insert-entry';
+import { insertArticleStructures } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/article-structure-plugin/insert-entries';
+import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/date/insert-entry';
+import { insertCitation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/citation-plugin/insert-entry';
+import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-entry';
+import { insertTemplateComment } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/template-comments-plugin/insert-entry';
+import { insertSnippetPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin/insert-snippet-placeholder-entry';
+import { insertVariableCard } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/insert-entry';
 import {
   editableNodePlugin,
   getActiveEditableNode,
@@ -142,10 +150,16 @@ export default class SnippetEditController extends Controller {
   RelationshipEditorCard = RelationshipEditorCard;
 
   @tracked editableNodes = true;
+  @tracked useNewSidebar = true;
 
   @action
   toggleEditableNodes() {
     this.editableNodes = !this.editableNodes;
+  }
+
+  @action
+  toggleUseNewSidebar(checked: boolean) {
+    this.useNewSidebar = checked;
   }
 
   @service declare intl: IntlService;
@@ -259,6 +273,34 @@ export default class SnippetEditController extends Controller {
     ];
   }
 
+  @cached
+  get sidebarTabs() {
+    return [
+      insertTab({
+        intl: this.intl,
+        enableSearch: true,
+        entries: [
+          insertDocumentTitle({ intl: this.intl }),
+          {
+            type: 'group',
+            title: 'Structures',
+            actions: insertArticleStructures({
+              intl: this.intl,
+              options: this.config.structures,
+            }),
+          },
+          insertDate({ intl: this.intl }),
+          insertCitation({ config: this.config.citation }),
+          insertLocation({ config: this.config.location }),
+          insertTemplateComment({ intl: this.intl }),
+          insertSnippetPlaceholder({ config: this.config.snippet }),
+          insertVariableCard({ variableTypes: this.variableTypes }),
+        ],
+      }),
+      devToolsTab({ optionGeneratorConfig: this.optionGeneratorConfig }),
+    ];
+  }
+
   get config() {
     return {
       tableOfContents: [
@@ -297,7 +339,7 @@ export default class SnippetEditController extends Controller {
         nonZonalLocationCodelistUri:
           'http://lblod.data.gift/concept-schemes/62331FDD00730AE7B99DF7F2',
       },
-      structures: STRUCTURE_SPECS,
+      structures: {},
       link: {
         interactive: true,
         rdfaAware: true,
@@ -326,7 +368,7 @@ export default class SnippetEditController extends Controller {
           return node.type === state.schema.nodes.doc;
         },
         endpoint: 'https://codex.opendata.api.vlaanderen.be:8888/sparql',
-      } as CitationPluginConfig,
+      } as CitationPluginEmberComponentConfig,
     };
   }
 
