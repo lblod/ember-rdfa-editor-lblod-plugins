@@ -34,7 +34,7 @@ steps:
     image: danlynn/ember-cli:6.7.2-node_22.19
     commands:
       - npm config set ignore-scripts true
-      - npm i -g corepack@0.35
+      - npm i -g corepack
       - corepack enable
       - pnpm test:ember
   precompile:
