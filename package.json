@@ -1,6 +1,6 @@
 {
   "name": "@lblod/ember-rdfa-editor-lblod-plugins",
-  "version": "39.1.2",
+  "version": "39.4.0",
   "description": "Ember addon providing lblod specific plugins for the ember-rdfa-editor",
   "keywords": [
     "ember-addon",
@@ -48,6 +48,7 @@
     "test:ember": "ember test",
     "test:ember-compatibility": "ember try:each",
     "release": "release-it",
+    "dev-release": "tsx scripts/dev-release/run.mts",
     "prepack": "ember-tsc --project tsconfig.declarations.json",
     "postpack": "rimraf declarations"
   },
@@ -108,7 +109,7 @@
     "@glimmer/tracking": "^1.1.2",
     "@glint/ember-tsc": "^1.11.6",
     "@glint/template": "^1.9.0",
-    "@lblod/ember-rdfa-editor": "13.20.0",
+    "@lblod/ember-rdfa-editor": "^13.21.0",
     "@rdfjs/to-ntriples": "^3.0.1",
     "@rdfjs/types": "^2.0.1",
     "@release-it/keep-a-changelog": "^4.0.0",
@@ -116,6 +117,7 @@
     "@types/debug": "^4.1.12",
     "@types/leaflet": "^1.9.12",
     "@types/n3": "^1.26.0",
+    "@types/node": "^26.6.11",
     "@types/proj4": "^2.5.5",
     "@types/prosemirror-dev-tools": "^3.0.6",
     "@types/qunit": "^2.19.10",
@@ -161,6 +163,7 @@
     "eslint-plugin-node": "^11.1.0",
     "eslint-plugin-prettier": "^5.2.1",
     "eslint-plugin-qunit": "^8.1.2",
+    "execa": "^10.2.1",
     "leaflet": "^1.9.4",
     "loader.js": "^4.7.0",
     "prettier": "^3.3.3",
@@ -172,6 +175,7 @@
     "rimraf": "^5.0.7",
     "sass": "^1.77.6",
     "sinon": "^17.0.1",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
     "vm-browserify": "^1.1.2",
     "webpack": "^5.95.0"

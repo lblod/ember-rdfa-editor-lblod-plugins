@@ -1,5 +1,27 @@
 # @lblod/ember-rdfa-editor-lblod-plugins
 
+## 39.4.0
+
+### Minor Changes
+
+- [`0c483d2`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/0c483d2f22ba84f8228ab8afe62b94248a1799e9) Thanks [@kobemertens](https://github.com/kobemertens)! - Add `@placeholder` argument to tag-selector
+
+## 39.3.0
+
+### Minor Changes
+
+- [#689](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/689) [`1a3a255`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/1a3a255089cfdc4b689d73de87065e7a803fa9ac) Thanks [@elpoelma](https://github.com/elpoelma)! - Introduce customizable `document-information-modal` component which contains decision-type and decision-topic selector. This component can be customized to contain additional form fields.
+
+- [#689](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/689) [`3eeddf4`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/3eeddf439cec260402c88364649673e0141e69ee) Thanks [@elpoelma](https://github.com/elpoelma)! - Add besluit-target-group plugin which can be used through the `document-information` plugin
+
+## 39.2.0
+
+### Minor Changes
+
+- [#686](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/686) [`25cb100`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/25cb10062fc4dc92e211bd4921171c73222152ee) Thanks [@elpoelma](https://github.com/elpoelma)! - snippet-list plugin: introduce tag filtering
+
+- [#686](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/686) [`25cb100`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/25cb10062fc4dc92e211bd4921171c73222152ee) Thanks [@elpoelma](https://github.com/elpoelma)! - snippet-list plugin: move filtering options to separate sidebar
+
 ## 39.1.2
 
 ### Patch Changes
