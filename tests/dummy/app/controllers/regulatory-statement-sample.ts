@@ -164,6 +164,7 @@ import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/l
 import { insertMarcode } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/marcode/insert-entry';
 import { insertVariableCard } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/insert-entry';
 import { cached } from '@glimmer/tracking';
+import { locationModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin';
 
 export default class RegulatoryStatementSampleController extends Controller {
   queryParams = ['editableNodes'];
@@ -223,6 +224,7 @@ export default class RegulatoryStatementSampleController extends Controller {
         intl: this.intl,
         getGroups: this.contextualGroupGetters,
       }),
+      locationModalsPlugin(),
     ];
   }
 

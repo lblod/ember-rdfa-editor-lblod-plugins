@@ -134,6 +134,7 @@ import {
   legacy_codelist,
   legacyCodelistView,
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/variables/legacy-codelist';
+import { locationModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin';
 
 export default class SnippetEditController extends Controller {
   queryParams = ['editableNodes'];
@@ -415,6 +416,7 @@ export default class SnippetEditController extends Controller {
     this.citationPlugin,
     linkPasteHandler(this.schema.nodes.link),
     editableNodePlugin(),
+    locationModalsPlugin(),
   ];
 
   @action
