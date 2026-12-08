@@ -109,7 +109,7 @@
     "@glimmer/tracking": "^1.1.2",
     "@glint/ember-tsc": "^1.11.6",
     "@glint/template": "^1.9.0",
-    "@lblod/ember-rdfa-editor": "13.20.1-dev.f6c9e8c502b1bb82a6c05f18d322e59271b84f2f",
+    "@lblod/ember-rdfa-editor": "13.20.1-dev.745aed413a6f5b656a54e2cd56342937f62bf59d",
     "@rdfjs/to-ntriples": "^3.0.1",
     "@rdfjs/types": "^2.0.1",
     "@release-it/keep-a-changelog": "^4.0.0",

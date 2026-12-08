@@ -177,8 +177,8 @@ importers:
         specifier: ^1.9.0
         version: 1.9.0
       '@lblod/ember-rdfa-editor':
-        specifier: 13.20.1-dev.f6c9e8c502b1bb82a6c05f18d322e59271b84f2f
-        version: 13.20.1-dev.f6c9e8c502b1bb82a6c05f18d322e59271b84f2f(d0b1ee45c632749d494457ebf96190b4)
+        specifier: 13.20.1-dev.745aed413a6f5b656a54e2cd56342937f62bf59d
+        version: 13.20.1-dev.745aed413a6f5b656a54e2cd56342937f62bf59d(d0b1ee45c632749d494457ebf96190b4)
       '@rdfjs/to-ntriples':
         specifier: ^3.0.1
         version: 3.0.1
@@ -2036,8 +2036,8 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@lblod/ember-rdfa-editor@13.20.1-dev.f6c9e8c502b1bb82a6c05f18d322e59271b84f2f':
-    resolution: {integrity: sha512-6MX8XODR2JibjMcGUszAsGaOm51IBBaCWob4LPa2BbzBBmrfj2cQm2LZytyV9JYxi4Siirx77bhx6ySXfS0HFw==}
+  '@lblod/ember-rdfa-editor@13.20.1-dev.745aed413a6f5b656a54e2cd56342937f62bf59d':
+    resolution: {integrity: sha512-mXEsPsRg7QcsV/pYAGPLKVDF7TJeHTuTpFp66eh9xTMXJ5XB6WJDpZao8C/I32lxPfb+UtBG5JQDmqd7clqfag==}
     peerDependencies:
       '@appuniversum/ember-appuniversum': ^3.11.0 || ^4.2.1
       '@ember/test-helpers': ^2.9.4 || ^3.2.1 || ^4.0.2 || ^5.0.0
@@ -13594,7 +13594,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@lblod/ember-rdfa-editor@13.20.1-dev.f6c9e8c502b1bb82a6c05f18d322e59271b84f2f(d0b1ee45c632749d494457ebf96190b4)':
+  '@lblod/ember-rdfa-editor@13.20.1-dev.745aed413a6f5b656a54e2cd56342937f62bf59d(d0b1ee45c632749d494457ebf96190b4)':
     dependencies:
       '@appuniversum/ember-appuniversum': 4.2.2(@babel/core@7.26.0)(@ember/test-helpers@3.3.1(@babel/core@7.26.0)(@glint/template@1.9.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(@glint/template@1.9.0)(rsvp@4.8.5)(webpack@5.97.1))(webpack@5.97.1))(@glimmer/component@1.1.2(@babel/core@7.26.0))(@glint/template@1.9.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(@glint/template@1.9.0)(rsvp@4.8.5)(webpack@5.97.1))(tracked-built-ins@4.1.0(@babel/core@7.26.0))
       '@codemirror/commands': 6.10.3

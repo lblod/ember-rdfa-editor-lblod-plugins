@@ -2,7 +2,7 @@ allowBuilds:
   core-js: true
   esbuild: false
 minimumReleaseAgeExclude:
-  - '@lblod/ember-rdfa-editor@13.20.1-dev.e97d75476117657fbc6df5707b1105d4f9bdde1a || 13.20.1-dev.f03733e68d72807cd087f8caf74de2823361f164 || 13.20.1-dev.f6c9e8c502b1bb82a6c05f18d322e59271b84f2f'
+  - '@lblod/ember-rdfa-editor@13.20.1-dev.745aed413a6f5b656a54e2cd56342937f62bf59d || 13.20.1-dev.e97d75476117657fbc6df5707b1105d4f9bdde1a || 13.20.1-dev.f03733e68d72807cd087f8caf74de2823361f164 || 13.20.1-dev.f6c9e8c502b1bb82a6c05f18d322e59271b84f2f'
 overrides:
   'prosemirror-model': '^1.25.9'
   '@codemirror/state': '^6.7.0'
