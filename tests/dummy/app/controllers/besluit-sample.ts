@@ -179,6 +179,7 @@ import { getCodelistActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/
 import FloatingDateContainer from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/date/floating-date-container';
 import { getPersonActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/person';
 import { lmbModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/lmb-plugin';
+import { structureDndPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/structure-dnd';
 
 export default class BesluitSampleController extends Controller {
   queryParams = ['editableNodes'];
@@ -241,6 +242,7 @@ export default class BesluitSampleController extends Controller {
       locationModalsPlugin(),
       emptyBlockPlaceholder(),
       lmbModalsPlugin(),
+      structureDndPlugin(),
     ];
   }
 
