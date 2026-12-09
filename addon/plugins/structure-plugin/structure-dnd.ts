@@ -1,5 +1,4 @@
 import {
-  DOMSerializer,
   dropPoint,
   EditorView,
   Fragment,
@@ -69,37 +68,21 @@ function setStructureDragging(
     mouseDown.done();
   }
 
-  // Clipboard payload: the structure node itself (an open 0/0 slice), not its
-  // content — dropping any other payload would smear the article as text.
-  const slice = new Slice(Fragment.from(info.node), 0, 0);
+  // A payload is still required for the browser to start the gesture at all;
+  // plain text is enough, since cross-window structure drops are unsupported
+  // and the actual move is performed from the tracked drag state, not the
+  // clipboard.
   const dataTransfer = event.dataTransfer;
   if (dataTransfer) {
-    // Mirror what ProseMirror writes for (cross-editor/cross-window) drops.
-    const domEl = view.dom.ownerDocument.createElement('div');
-    domEl.appendChild(
-      DOMSerializer.fromSchema(view.state.schema).serializeFragment(
-        slice.content,
-      ),
-    );
-    domEl.setAttribute('data-pm-slice', '0 0 0 []');
-    // Pre-120 Chrome versions clear files when calling `clearData` (see
-    // ProseMirror's own `dragstart` handler).
-    if (dataTransfer.files.length === 0) {
-      dataTransfer.clearData();
-    }
-    dataTransfer.setData('text/html', domEl.innerHTML);
-    dataTransfer.setData(
-      'text/plain',
-      slice.content.textBetween(0, slice.content.size, '\n\n'),
-    );
+    dataTransfer.clearData();
+    dataTransfer.setData('text/plain', info.node.textContent || '');
     dataTransfer.effectAllowed = 'copyMove';
   }
   state.dragging = {
-    slice,
+    slice: new Slice(Fragment.from(info.node), 0, 0),
     node: NodeSelection.create(view.state.doc, info.pos),
   };
 }
-
 
 function dragstartStructure(
   view: EditorView,
