@@ -13,7 +13,8 @@ import { getOutgoingTriple } from '@lblod/ember-rdfa-editor-lblod-plugins/utils/
 import { findRankInHierarchy } from './structure-types';
 
 //Record the info of the dragged objects
-const draggedInfos = new WeakMap<EditorView, { node: PNode; pos: number }>();
+type DraggedInfo = { node: PNode; pos: number; slice: Slice };
+const draggedInfos = new WeakMap<EditorView, DraggedInfo>();
 
 type ViewDragState = {
   input?: { mouseDown?: { done?: () => void } };
@@ -38,8 +39,8 @@ export function structureDndPlugin(): ProsePlugin {
             draggedInfos.delete(view);
             return false;
           }
-          setStructureDragging(view, event, info);
-          draggedInfos.set(view, info);
+          const dragSlice = setStructureDragging(view, event, info);
+          draggedInfos.set(view, { ...info, slice: dragSlice });
           return true;
         },
         dragend(view) {
@@ -59,7 +60,7 @@ function setStructureDragging(
   view: EditorView,
   event: DragEvent,
   info: { node: PNode; pos: number },
-): void {
+): Slice {
   const state = view as unknown as ViewDragState;
   const mouseDown = state.input?.mouseDown;
 
@@ -76,12 +77,14 @@ function setStructureDragging(
   if (dataTransfer) {
     dataTransfer.clearData();
     dataTransfer.setData('text/plain', info.node.textContent || '');
-    dataTransfer.effectAllowed = 'copyMove';
+    dataTransfer.effectAllowed = 'move';
   }
+  const dragSlice = new Slice(Fragment.from(info.node), 0, 0);
   state.dragging = {
-    slice: new Slice(Fragment.from(info.node), 0, 0),
+    slice: dragSlice,
     node: NodeSelection.create(view.state.doc, info.pos),
   };
+  return dragSlice;
 }
 
 function dragstartStructure(
@@ -139,12 +142,13 @@ function structureDrop(view: EditorView, event: Event): boolean {
   }
   const pos = dropPosition(view, event);
   if (pos === null) {
-    return false;
+    event.preventDefault();
+    return true;
   }
   // The position recorded at `dragstart` is still valid: the document does
   // not change while the gesture is in flight.
   const parent = view.state.doc.resolve(info.pos).parent;
-  const dragSlice = new Slice(Fragment.from(info.node), 0, 0);
+  const { slice: dragSlice } = info;
   const positionOutOfSameStructureType = movePositionOutOfSameStructureType(
     view,
     resolveDropPos(view, pos, dragSlice),
@@ -298,6 +302,7 @@ function performStructureDrop(
   const to = from + info.node.nodeSize;
   // Dropping the node onto its own current range is a no-op.
   if (pos >= from && pos < to) {
+    view.focus();
     return;
   }
   const tr = view.state.tr;
@@ -307,6 +312,7 @@ function performStructureDrop(
   const insertPosResolved = tr.doc.resolve(insertPos);
   tr.setSelection(new NodeSelection(insertPosResolved));
   view.dispatch(tr);
+  view.focus();
 }
 
 function hierarchyRank(node: PNode): number | null {
