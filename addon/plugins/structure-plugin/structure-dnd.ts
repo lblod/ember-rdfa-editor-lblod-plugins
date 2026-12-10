@@ -141,9 +141,6 @@ function structureDrop(view: EditorView, event: Event): boolean {
   if (pos === null) {
     return false;
   }
-  if (pos === null) {
-    return false;
-  }
   // The position recorded at `dragstart` is still valid: the document does
   // not change while the gesture is in flight.
   const parent = view.state.doc.resolve(info.pos).parent;
