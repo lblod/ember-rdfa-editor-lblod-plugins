@@ -11,6 +11,31 @@ import { replaceSelectionWithAndSelectNode } from '@lblod/ember-rdfa-editor-lblo
 import { createCodelistVariable } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/actions/create-codelist-variable';
 import { hardcodedMarcodeList } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/variables/marcode';
 
+export function insertMarcodeVariable(
+  controller: SayController,
+  intl: IntlService,
+) {
+  const label = intl.t('variable.marcode.label', {
+    locale: controller.documentLanguage,
+  });
+
+  const node = createCodelistVariable({
+    schema: controller.schema,
+    // It's not clear if this should always be single, or whether we need to add a way to set it
+    selectionStyle: 'single',
+    codelist: 'http://example.org/this/doesnt/exist/yet',
+    source: 'https://data.lblod.info/sparql',
+    // This list is huge, but this hack also seems to be temporary... Maybe we should keep the
+    // list in code instead of in the doc?
+    hardcodedOptionList: hardcodedMarcodeList,
+    label,
+    hasNonLiteralContents: true,
+  });
+  controller.doCommand(replaceSelectionWithAndSelectNode(node), {
+    view: controller.mainEditorView,
+  });
+}
+
 type Sig = {
   Args: {
     controller: SayController;
@@ -25,36 +50,9 @@ export default class MarcodeInsertComponent extends Component<Sig> {
     return this.args.controller;
   }
 
-  get schema() {
-    return this.controller.schema;
-  }
-
-  get documentLanguage() {
-    return this.controller.documentLanguage;
-  }
-
   @action
   insert() {
-    const defaultLabel = this.intl.t('variable.marcode.label', {
-      locale: this.documentLanguage,
-    });
-    const label = defaultLabel;
-
-    const node = createCodelistVariable({
-      schema: this.schema,
-      // It's not clear if this should always be single, or whether we need to add a way to set it
-      selectionStyle: 'single',
-      codelist: 'http://example.org/this/doesnt/exist/yet',
-      source: 'https://data.lblod.info/sparql',
-      // This list is huge, but this hack also seems to be temporary... Maybe we should keep the
-      // list in code instead of in the doc?
-      hardcodedOptionList: hardcodedMarcodeList,
-      label,
-      hasNonLiteralContents: true,
-    });
-    this.controller.doCommand(replaceSelectionWithAndSelectNode(node), {
-      view: this.controller.mainEditorView,
-    });
+    insertMarcodeVariable(this.controller, this.intl);
   }
 
   <template>

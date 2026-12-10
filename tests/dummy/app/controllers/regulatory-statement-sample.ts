@@ -153,6 +153,19 @@ import {
 import { getPlaceDescriptionActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/place-description';
 import { getCodelistActionGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/contextual-actions/codelist';
 import { getContextualActionGroups as locationActionsGroups } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/contextual-actions';
+import { insertTab } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
+import { devToolsTab } from '@lblod/ember-rdfa-editor/plugins/dev-tools/tab';
+import { insertDocumentTitle } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-title-plugin/insert-entry';
+import { insertArticleStructures } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/article-structure-plugin/insert-entries';
+import { insertSnippetRdfa } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin/insert-snippet-rdfa-entry';
+import { insertTemplateComment } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/template-comments-plugin/insert-entry';
+import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/insert-entry';
+import { insertSnippetPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/snippet-plugin/insert-snippet-placeholder-entry';
+import { insertLocation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin/insert-location-entry';
+import { insertMarcode } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/marcode/insert-entry';
+import { insertVariableCard } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/insert-entry';
+import { cached } from '@glimmer/tracking';
+import { locationModalsPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/location-plugin';
 
 export default class RegulatoryStatementSampleController extends Controller {
   queryParams = ['editableNodes'];
@@ -171,10 +184,16 @@ export default class RegulatoryStatementSampleController extends Controller {
   ContextualActionsContainer = ContextualActionsContainer;
 
   @tracked editableNodes = false;
+  @tracked useNewSidebar = true;
 
   @action
   toggleEditableNodes() {
     this.editableNodes = !this.editableNodes;
+  }
+
+  @action
+  toggleUseNewSidebar(checked: boolean) {
+    this.useNewSidebar = checked;
   }
 
   @service declare importRdfaSnippet: ImportRdfaSnippet;
@@ -206,7 +225,40 @@ export default class RegulatoryStatementSampleController extends Controller {
         intl: this.intl,
         getGroups: this.contextualGroupGetters,
       }),
+      locationModalsPlugin(),
       structureDndPlugin(),
+    ];
+  }
+
+  @cached
+  get sidebarTabs() {
+    return [
+      insertTab({
+        intl: this.intl,
+        enableSearch: true,
+        entries: [
+          insertDocumentTitle({ intl: this.intl }),
+          {
+            type: 'group',
+            title: 'Structures',
+            actions: insertArticleStructures({
+              intl: this.intl,
+              options: this.config.structure,
+            }),
+          },
+          insertSnippetRdfa({ config: this.config.snippet }),
+          insertTemplateComment({ intl: this.intl }),
+          insertWorship({ config: this.config.worship }),
+          insertSnippetPlaceholder({ config: this.config.snippet }),
+          insertLocation({ config: this.config.location }),
+          insertMarcode({ intl: this.intl }),
+          insertVariableCard({
+            variableTypes: this.variableTypes,
+            templateMode: true,
+          }),
+        ],
+      }),
+      devToolsTab({ optionGeneratorConfig: this.optionGeneratorConfig }),
     ];
   }
 

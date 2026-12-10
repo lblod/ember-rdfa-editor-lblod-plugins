@@ -1,6 +1,7 @@
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { AddIcon } from '@appuniversum/ember-appuniversum/components/icons/add';
+import { UserAddIcon } from '@appuniversum/ember-appuniversum/components/icons/user-add';
 
 import { SayController } from '@lblod/ember-rdfa-editor';
 import {
@@ -19,11 +20,13 @@ import AuButton from '@appuniversum/ember-appuniversum/components/au-button';
 import SearchModal from './search-modal';
 import { on } from '@ember/modifier';
 import t from 'ember-intl/helpers/t';
+import { InsertPaneButton } from '@lblod/ember-rdfa-editor/plugins/insert-tab/tab';
 
 interface Args {
   controller: SayController;
   config: LmbPluginConfig;
   templateMode?: boolean;
+  useInsertPaneButton?: boolean;
 }
 
 export default class LmbPluginInsertComponent extends Component<Args> {
@@ -75,16 +78,22 @@ export default class LmbPluginInsertComponent extends Component<Args> {
   }
 
   <template>
-    <li class='au-c-list__item'>
-      <AuButton
-        @icon={{this.AddIcon}}
-        @iconAlignment='left'
-        @skin='link'
-        {{on 'click' this.openModal}}
-      >
+    {{#if @useInsertPaneButton}}
+      <InsertPaneButton @icon={{UserAddIcon}} {{on 'click' this.openModal}}>
         {{t 'lmb-plugin.insert.title'}}
-      </AuButton>
-    </li>
+      </InsertPaneButton>
+    {{else}}
+      <li class='au-c-list__item'>
+        <AuButton
+          @icon={{AddIcon}}
+          @iconAlignment='left'
+          @skin='link'
+          {{on 'click' this.openModal}}
+        >
+          {{t 'lmb-plugin.insert.title'}}
+        </AuButton>
+      </li>
+    {{/if}}
 
     <SearchModal
       @open={{this.showModal}}

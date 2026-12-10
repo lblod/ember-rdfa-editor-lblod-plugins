@@ -1,9 +1,9 @@
 steps:
   install:
-    image: node:22-slim
+    image: node:24-slim
     commands:
       - npm config set ignore-scripts true
-      - npm i -g corepack@0.35
+      - npm i -g corepack
       - corepack enable
       - pnpm i --frozen-lockfile
   release:
@@ -22,5 +22,7 @@ steps:
       password:
         from_secret: docker_password
 when:
-  - event: tag
-    ref: refs/tags/v*
+  event: tag
+  ref:
+    include: refs/tags/v*
+    exclude: refs/tags/v*-dev.*

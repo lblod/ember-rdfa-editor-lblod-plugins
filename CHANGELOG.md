@@ -1,5 +1,43 @@
 # @lblod/ember-rdfa-editor-lblod-plugins
 
+## 39.5.0
+
+### Minor Changes
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`a7660c1`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/a7660c11b74895ae51b2033ce05ff17547e45b09) Thanks [@elpoelma](https://github.com/elpoelma)! - worship-plugin: add `insertTab` entry
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`edf1a93`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/edf1a938bfd62b46b57e3b7e651c6c7745529b87) Thanks [@elpoelma](https://github.com/elpoelma)! - decision-plugin: add `insertArticle` entry for new `insertTab` sidebar tab
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`f0903e0`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/f0903e09b5e4e8693a5c14e4c707e7ecb9f755d6) Thanks [@elpoelma](https://github.com/elpoelma)! - document-title-plugin: add `insertTab` entry
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`fab015a`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/fab015a0dce50dabce4b37688a482be0d38cd8a6) Thanks [@elpoelma](https://github.com/elpoelma)! - roadsign-regulation-plugin: add `insertTab` entry
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`2ff224f`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/2ff224fef989281dde7c0cf06af3984982340787) Thanks [@elpoelma](https://github.com/elpoelma)! - marcode-variable-plugin: add `insertTab` entry
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`1b4a18f`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/1b4a18ff1f57279c769fe470dd9e42714f80f5d2) Thanks [@elpoelma](https://github.com/elpoelma)! - variable-plugin: provide custom `insertTab` entry for insert-variable-card
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`9088746`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/908874641782a28e8f288ce57bb1e6197f11ce3d) Thanks [@elpoelma](https://github.com/elpoelma)! - placeholder-utils-plugin: add `insertTab` entry
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`8fc3177`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/8fc3177fce191de97733c19398c608727840374d) Thanks [@elpoelma](https://github.com/elpoelma)! - lmb-plugin: add `insertTab` entry
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`f919d2f`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/f919d2ffc806277336bc7d8f136d895141429772) Thanks [@elpoelma](https://github.com/elpoelma)! - location-plugin: add `insertTab` entries
+
+- [#690](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/690) [`eadf19d`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/eadf19d00a875371d0a7a18d80ec76c57788abb1) Thanks [@kobemertens](https://github.com/kobemertens)! - Allow commas in number variables
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`ae679a2`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/ae679a22739653f62ac2074a307300faadc94449) Thanks [@elpoelma](https://github.com/elpoelma)! - lpdc-plugin: add `insertTab` entry
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`0e100b5`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/0e100b51bf63fb8fb4f7e0e684789626ede2aee0) Thanks [@elpoelma](https://github.com/elpoelma)! - snippet-plugin: introduce `insertTab` entries
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`a068e4d`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/a068e4dfd6ef64debd79a11a3a93321dfafb99b4) Thanks [@elpoelma](https://github.com/elpoelma)! - mandatee-table-plugin: add `insertTab` entry
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`960b7ff`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/960b7ffdd2c3d1a2506a26ea9d3057e751454f29) Thanks [@elpoelma](https://github.com/elpoelma)! - `citation-plugin`: introduce entry for new `insertTab` sidebar tab
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`c94754e`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/c94754ee7777602fef0338f71f050351bf6feb53) Thanks [@elpoelma](https://github.com/elpoelma)! - template-comments-plugin: add `insertTab` entry
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`e14526c`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/e14526cd9978be73ebcc896112cdd2abd54d8715) Thanks [@elpoelma](https://github.com/elpoelma)! - `article-structure-plugin`: introduce `insertTab` entries
+
+- [#691](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/691) [`c895e98`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/c895e98a926749b1fae9f6fda4d797eb6ba28c72) Thanks [@elpoelma](https://github.com/elpoelma)! - date-variable-plugin: add `insertTab` entry
+
 ## 39.4.0
 
 ### Minor Changes
