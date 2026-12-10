@@ -156,7 +156,7 @@ function structureDrop(view: EditorView, event: Event): boolean {
   );
 
   const resolvedPos = parent
-    ? projectIntoOwnContainer(
+    ? movePositionIntoContainer(
         view,
         positionOutOfSameStructureType,
         dragSlice,
@@ -218,7 +218,7 @@ function movePositionOutOfSameStructureType(
 
 // This is needed because sometimes when you try to drag the structure to the first or last position of the container it sometimes goes one
 // level up and then it feels like it randomly doesn't work
-function projectIntoOwnContainer(
+function movePositionIntoContainer(
   view: EditorView,
   position: ResolvedPos,
   slice: Slice,
