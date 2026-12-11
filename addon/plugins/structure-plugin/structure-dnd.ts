@@ -44,7 +44,7 @@ export function structureDndPlugin(): ProsePlugin {
           return true;
         },
         dragend(view) {
-          setDragFeedback(view, true);
+          clearDragGhost();
           draggedInfos.delete(view);
           return false;
         },
@@ -54,7 +54,7 @@ export function structureDndPlugin(): ProsePlugin {
         drop(view, event) {
           const handled = structureDrop(view, event, true);
           draggedInfos.delete(view);
-          setDragFeedback(view, true);
+          clearDragGhost();
           return handled;
         },
       },
@@ -91,7 +91,63 @@ function setStructureDragging(
     slice: dragSlice,
     node: NodeSelection.create(view.state.doc, info.pos),
   };
+  setStructureDragGhost(view, event, info);
   return dragSlice;
+}
+
+const GHOST_OFFSET_X = 12;
+const GHOST_OFFSET_Y = 16;
+const GHOST_CLASS = 'say-structure-drag-ghost';
+const GHOST_INVALID_CLASS = 'say-structure-drag-ghost--invalid';
+let dragGhost: { canvas: HTMLCanvasElement; overlay: HTMLElement } | null =
+  null;
+
+// Set a drag ghost, we use a canvas because if not you cannot update the dragImage mid drop
+// Hack found from react-dnd
+function setStructureDragGhost(
+  view: EditorView,
+  event: DragEvent,
+  info: { node: PNode; pos: number },
+): void {
+  const dataTransfer = event.dataTransfer;
+  const source = view.nodeDOM(info.pos);
+  if (!dataTransfer || !(source instanceof HTMLElement)) {
+    return;
+  }
+  clearDragGhost();
+  const canvas = document.createElement('canvas');
+  canvas.width = 1;
+  canvas.height = 1;
+  canvas.style.cssText = 'position: fixed; top: 0; left: -10000px;';
+  document.body.appendChild(canvas);
+  dataTransfer.setDragImage(canvas, 0, 0);
+  const overlay = document.createElement('div');
+  overlay.className = GHOST_CLASS;
+  overlay.style.cssText = `position: fixed; top: 0; left: 0; width: ${source.offsetWidth}px;`;
+  const clone = source.cloneNode(true) as HTMLElement;
+  clone.style.margin = '0';
+  overlay.appendChild(clone);
+  document.body.appendChild(overlay);
+  updateDragGhost(event, true);
+  dragGhost = { canvas, overlay };
+}
+
+function updateDragGhost(event: DragEvent, allowed: boolean): void {
+  if (!dragGhost) {
+    return;
+  }
+  dragGhost.overlay.style.left = `${event.clientX + GHOST_OFFSET_X}px`;
+  dragGhost.overlay.style.top = `${event.clientY - GHOST_OFFSET_Y}px`;
+  dragGhost.overlay.classList.toggle(GHOST_INVALID_CLASS, !allowed);
+}
+
+function clearDragGhost(): void {
+  if (!dragGhost) {
+    return;
+  }
+  dragGhost.canvas.remove();
+  dragGhost.overlay.remove();
+  dragGhost = null;
 }
 
 function dragstartStructure(
@@ -145,7 +201,7 @@ function structureAtDomPosition(
 function structureDrop(
   view: EditorView,
   event: DragEvent,
-  isDragOver: boolean,
+  isDropEvent: boolean,
 ): boolean {
   const info = draggedInfos.get(view);
   if (!info) {
@@ -153,12 +209,10 @@ function structureDrop(
   }
   const pos = dropPosition(view, event);
   if (pos === null) {
-    setDragFeedback(view, false);
+    updateDragGhost(event, false);
     event.preventDefault();
     return true;
   }
-  // The position recorded at `dragstart` is still valid: the document does
-  // not change while the gesture is in flight.
   const parent = view.state.doc.resolve(info.pos).parent;
   const { slice: dragSlice } = info;
   const positionOutOfSameStructureType = movePositionOutOfSameStructureType(
@@ -176,22 +230,17 @@ function structureDrop(
       )
     : positionOutOfSameStructureType;
   const allowed = dropIsAllowed(info.node, parent, analyzeTarget(resolvedPos));
-  setDragFeedback(view, allowed);
+  updateDragGhost(event, allowed);
   if (!allowed) {
     event.preventDefault();
     return true;
   }
-  if (isDragOver) {
+  if (isDropEvent) {
     performStructureDrop(view, info, resolvedPos.pos);
+    clearDragGhost();
   }
   event.preventDefault();
   return true;
-}
-
-const INVALID_CLASS = 'say-structure-drag--invalid';
-
-function setDragFeedback(view: EditorView, allowed: boolean): void {
-  view.dom.classList.toggle(INVALID_CLASS, !allowed);
 }
 
 function dropPosition(view: EditorView, event: Event): number | null {
