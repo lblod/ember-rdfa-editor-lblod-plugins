@@ -106,6 +106,20 @@
   }
 }
 
+.say-structure-drag-ghost {
+  opacity: 0.6;
+  outline: 2px solid var(--au-blue-700);
+}
+
+.say-structure-drag-ghost--invalid {
+  opacity: 0.9;
+  outline-color: var(--au-red-700);
+  .say-structure__header { 
+    border-color: var(--au-red-700) !important;
+    outline-color: var(--au-red-700) !important;
+  }
+}
+
 // Don't highlight the whole node as selected if we're editing the title
 .ember-node.ProseMirror-selectednode
   > .say-structure:not(:has(.ProseMirror-focused)) {
