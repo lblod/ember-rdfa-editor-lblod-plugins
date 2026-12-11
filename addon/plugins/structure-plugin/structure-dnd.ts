@@ -101,8 +101,7 @@ const GHOST_CLASS = 'say-structure-drag-ghost';
 const GHOST_INVALID_CLASS = 'say-structure-drag-ghost--invalid';
 let dragGhost: { overlay: HTMLElement } | null = null;
 
-// 1x1 transparent GIF used to suppress the native drag ghost, the same
-// approach as react-dnd's `getEmptyImage`
+// 1x1 transparent GIF used to suppress the native drag ghost, the same approach as react-dnd
 let emptyImage: HTMLImageElement | undefined;
 function getEmptyImage(): HTMLImageElement {
   if (!emptyImage) {
@@ -213,7 +212,7 @@ function structureDrop(
   const pos = dropPosition(view, event);
   if (pos === null) {
     updateDragGhost(event, false);
-    event.preventDefault();
+    setDropEffect(event, false);
     return true;
   }
   const parent = view.state.doc.resolve(info.pos).parent;
@@ -234,11 +233,11 @@ function structureDrop(
     : positionOutOfSameStructureType;
   const allowed = dropIsAllowed(info.node, parent, analyzeTarget(resolvedPos));
   updateDragGhost(event, allowed);
+  setDropEffect(event, allowed);
   if (!allowed) {
     if (isDropEvent) {
       clearDragGhost();
     }
-    event.preventDefault();
     return true;
   }
   if (isDropEvent) {
@@ -247,6 +246,14 @@ function structureDrop(
   }
   event.preventDefault();
   return true;
+}
+function setDropEffect(event: Event, allowed: boolean): void {
+  const dataTransfer = (event as DragEvent).dataTransfer;
+function setDropEffect(event: DragEvent, allowed: boolean): void {
+  const dataTransfer = event.dataTransfer;
+  if (dataTransfer) {
+    dataTransfer.dropEffect = allowed ? 'move' : 'none';
+  }
 }
 
 function dropPosition(view: EditorView, event: Event): number | null {
