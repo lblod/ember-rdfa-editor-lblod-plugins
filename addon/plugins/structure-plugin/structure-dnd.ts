@@ -44,6 +44,7 @@ export function structureDndPlugin(): ProsePlugin {
           return true;
         },
         dragend(view) {
+          setDragFeedback(view, true);
           draggedInfos.delete(view);
           return false;
         },
