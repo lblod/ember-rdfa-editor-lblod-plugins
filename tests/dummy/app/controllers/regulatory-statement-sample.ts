@@ -81,6 +81,7 @@ import {
   structureWithConfig,
   structureViewWithConfig,
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/node';
+import { structureDndPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/structure-dnd';
 import { VariableConfig } from '@lblod/ember-rdfa-editor-lblod-plugins/components/variable-plugin/insert-variable-card';
 import {
   templateComment,
@@ -225,6 +226,7 @@ export default class RegulatoryStatementSampleController extends Controller {
         getGroups: this.contextualGroupGetters,
       }),
       locationModalsPlugin(),
+      structureDndPlugin(),
     ];
   }
 

@@ -193,6 +193,7 @@ import { insertPlaceholder } from '@lblod/ember-rdfa-editor-lblod-plugins/plugin
 import { insertRoadsignRegulation } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/roadsign-regulation-plugin/insert-entry';
 import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/date/insert-entry';
 import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/insert-entry';
+import { structureDndPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/structure-dnd';
 
 export default class BesluitSampleController extends Controller {
   queryParams = ['editableNodes'];
@@ -308,6 +309,7 @@ export default class BesluitSampleController extends Controller {
       locationModalsPlugin(),
       emptyBlockPlaceholder(),
       lmbModalsPlugin(),
+      structureDndPlugin(),
     ];
   }
 

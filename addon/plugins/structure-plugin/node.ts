@@ -133,36 +133,42 @@ export const emberNodeConfig: (
     inline: false,
     group: 'block structure',
     content: 'block+',
-    draggable: false,
+    draggable: true,
     selectable: true,
     isolating: true,
     atom: false,
     editable: rdfaAware,
     tocEntry: buildTocEntry,
     classNames: ['say-structure'],
-    // This stopEvent would prevent the issue where a cursor jumps temporarily inside a structure
-    // when it is selected (unless it's inside one that is already selected).
-    // Unfortunately, this has the side-effect that if a structure title anywhere in the document
-    // is selected, when any structure name is clicked, the selection remains where it is instead
-    // of moving. Due to the complexity of detecting this situation it seems better to leave the
-    // weird visual bug in place.
-    // stopEvent(event) {
-    //   // Prevent mousedown events from jumping focus inside the ember-node temporarily when
-    //   // selecting by clicking on the title
-    //   if (event.type === 'mousedown') {
-    //     const target = event.target;
-    //     if (
-    //       target instanceof HTMLElement &&
-    //       (target.className.includes('say-structure__header') ||
-    //         target.className.includes('say-structure__name'))
-    //     ) {
-    //       event.preventDefault();
-    //       return true;
-    //     }
-    //   }
-    //   // Follow default stopEvent logic
-    //   return null;
-    // },
+    // Drag-and-drop of structures relies on ProseMirror's own drag machinery.
+    // To start a native drag, ProseMirror needs to see the mousedown so that it can
+    // temporarily mark the node as `draggable` (its `MouseDown`/`mightDrag` logic).
+    // By default, the ember-node `stopEvent` logic swallows mousedowns on non-content
+    // DOM such as the structure header, which means ProseMirror ends up handling a
+    // `dragstart` whose originating mousedown it never saw. The browser then falls
+    // back to its own behavior for that orphaned gesture (Chrome e.g. starts a native
+    // drag of the non-editable header and moves the caret into nearby text, breaking
+    // the selection), and ProseMirror serializes a wrong or empty drag payload.
+    // Passing mousedowns on the header through fixes both issues: the node is
+    // properly marked as draggable (which also suppresses the caret jump when
+    // pressing a structure, since browsers don't place a caret on a draggable
+    // element) and the drag carries the structure itself.
+    // Presses on the title are excluded: the title hosts a nested editor which
+    // handles its own mouse events.
+    stopEvent(event) {
+      if (event.type === 'mousedown') {
+        const target = event.target;
+        if (
+          target instanceof HTMLElement &&
+          target.closest('.say-structure__header') &&
+          !target.closest('.say-structure__title')
+        ) {
+          return false;
+        }
+      }
+      // Follow default stopEvent logic
+      return null;
+    },
     attrs: {
       ...rdfaAttrSpec({ rdfaAware }),
 
