@@ -1,5 +1,11 @@
 # @lblod/ember-rdfa-editor-lblod-plugins
 
+## 39.6.0
+
+### Minor Changes
+
+- [#693](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/pull/693) [`b2a77a6`](https://github.com/lblod/ember-rdfa-editor-lblod-plugins/commit/b2a77a6b7fca556b0834e457c87bbf22eab1cdb5) Thanks [@lagartoverde](https://github.com/lagartoverde)! - Implement plugin to handle structure drag and drop
+
 ## 39.5.0
 
 ### Minor Changes
