@@ -99,11 +99,20 @@ const GHOST_OFFSET_X = 12;
 const GHOST_OFFSET_Y = 16;
 const GHOST_CLASS = 'say-structure-drag-ghost';
 const GHOST_INVALID_CLASS = 'say-structure-drag-ghost--invalid';
-let dragGhost: { canvas: HTMLCanvasElement; overlay: HTMLElement } | null =
-  null;
+let dragGhost: { overlay: HTMLElement } | null = null;
 
-// Set a drag ghost, we use a canvas because if not you cannot update the dragImage mid drop
-// Hack found from react-dnd
+// 1x1 transparent GIF used to suppress the native drag ghost, the same
+// approach as react-dnd's `getEmptyImage`
+let emptyImage: HTMLImageElement | undefined;
+function getEmptyImage(): HTMLImageElement {
+  if (!emptyImage) {
+    emptyImage = new Image(1, 1);
+    emptyImage.src =
+      'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+  }
+  return emptyImage;
+}
+
 function setStructureDragGhost(
   view: EditorView,
   event: DragEvent,
@@ -115,12 +124,7 @@ function setStructureDragGhost(
     return;
   }
   clearDragGhost();
-  const canvas = document.createElement('canvas');
-  canvas.width = 1;
-  canvas.height = 1;
-  canvas.style.cssText = 'position: fixed; top: 0; left: -10000px;';
-  document.body.appendChild(canvas);
-  dataTransfer.setDragImage(canvas, 0, 0);
+  dataTransfer.setDragImage(getEmptyImage(), 0, 0);
   const overlay = document.createElement('div');
   overlay.className = GHOST_CLASS;
   overlay.style.cssText = `position: fixed; top: 0; left: 0; width: ${source.offsetWidth}px;`;
@@ -129,7 +133,7 @@ function setStructureDragGhost(
   overlay.appendChild(clone);
   document.body.appendChild(overlay);
   updateDragGhost(event, true);
-  dragGhost = { canvas, overlay };
+  dragGhost = { overlay };
 }
 
 function updateDragGhost(event: DragEvent, allowed: boolean): void {
@@ -145,7 +149,6 @@ function clearDragGhost(): void {
   if (!dragGhost) {
     return;
   }
-  dragGhost.canvas.remove();
   dragGhost.overlay.remove();
   dragGhost = null;
 }
@@ -232,6 +235,9 @@ function structureDrop(
   const allowed = dropIsAllowed(info.node, parent, analyzeTarget(resolvedPos));
   updateDragGhost(event, allowed);
   if (!allowed) {
+    if (isDropEvent) {
+      clearDragGhost();
+    }
     event.preventDefault();
     return true;
   }
