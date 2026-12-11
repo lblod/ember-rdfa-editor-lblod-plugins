@@ -47,8 +47,14 @@ export function structureDndPlugin(): ProsePlugin {
           draggedInfos.delete(view);
           return false;
         },
+        dragover(view, event) {
+          return structureDrop(view, event, false);
+        },
         drop(view, event) {
-          return structureDrop(view, event);
+          const handled = structureDrop(view, event, true);
+          draggedInfos.delete(view);
+          setDragFeedback(view, true);
+          return handled;
         },
       },
     },
@@ -135,13 +141,18 @@ function structureAtDomPosition(
   return null;
 }
 
-function structureDrop(view: EditorView, event: Event): boolean {
+function structureDrop(
+  view: EditorView,
+  event: DragEvent,
+  isDragOver: boolean,
+): boolean {
   const info = draggedInfos.get(view);
   if (!info) {
     return false;
   }
   const pos = dropPosition(view, event);
   if (pos === null) {
+    setDragFeedback(view, false);
     event.preventDefault();
     return true;
   }
@@ -163,13 +174,23 @@ function structureDrop(view: EditorView, event: Event): boolean {
         parent,
       )
     : positionOutOfSameStructureType;
-  if (!dropIsAllowed(info.node, parent, analyzeTarget(resolvedPos))) {
+  const allowed = dropIsAllowed(info.node, parent, analyzeTarget(resolvedPos));
+  setDragFeedback(view, allowed);
+  if (!allowed) {
     event.preventDefault();
     return true;
   }
-  performStructureDrop(view, info, resolvedPos.pos);
+  if (isDragOver) {
+    performStructureDrop(view, info, resolvedPos.pos);
+  }
   event.preventDefault();
   return true;
+}
+
+const INVALID_CLASS = 'say-structure-drag--invalid';
+
+function setDragFeedback(view: EditorView, allowed: boolean): void {
+  view.dom.classList.toggle(INVALID_CLASS, !allowed);
 }
 
 function dropPosition(view: EditorView, event: Event): number | null {

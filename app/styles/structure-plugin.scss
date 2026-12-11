@@ -106,6 +106,16 @@
   }
 }
 
+.say-structure-drag--invalid {
+  outline: 3px dashed #d6182d !important;
+  outline-offset: 3px;
+}
+.say-structure-drag--invalid .say-structure {
+  opacity: 0.6;
+  outline: 3px dashed #d6182d;
+  outline-offset: -3px;
+}
+
 // Don't highlight the whole node as selected if we're editing the title
 .ember-node.ProseMirror-selectednode
   > .say-structure:not(:has(.ProseMirror-focused)) {
