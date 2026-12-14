@@ -235,14 +235,10 @@ function structureDrop(
   updateDragGhost(event, allowed);
   setDropEffect(event, allowed);
   if (!allowed) {
-    if (isDropEvent) {
-      clearDragGhost();
-    }
     return true;
   }
   if (isDropEvent) {
     performStructureDrop(view, info, resolvedPos.pos);
-    clearDragGhost();
   }
   event.preventDefault();
   return true;
