@@ -247,8 +247,7 @@ function structureDrop(
   event.preventDefault();
   return true;
 }
-function setDropEffect(event: Event, allowed: boolean): void {
-  const dataTransfer = (event as DragEvent).dataTransfer;
+
 function setDropEffect(event: DragEvent, allowed: boolean): void {
   const dataTransfer = event.dataTransfer;
   if (dataTransfer) {
