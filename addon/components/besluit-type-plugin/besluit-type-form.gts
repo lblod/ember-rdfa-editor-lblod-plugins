@@ -11,6 +11,7 @@ interface Sig {
     required?: boolean;
     renderInPlace?: boolean;
     disabled?: boolean;
+    incompleteTypeWarningSkin?: 'warning' | 'error' | 'info' | 'success';
   };
   Element: HTMLDivElement;
 }
@@ -54,6 +55,7 @@ export default class BesluitTypePluginBesluitTypeSelectComponent extends Compone
         @required={{@required}}
         @renderInPlace={{this.renderInPlace}}
         @disabled={{@disabled}}
+        @incompleteTypeWarningSkin={{@incompleteTypeWarningSkin}}
       />
       {{#if @selectedType.parent.subTypes.length}}
         <BesluitTypeSelect
@@ -65,6 +67,7 @@ export default class BesluitTypePluginBesluitTypeSelectComponent extends Compone
           @required={{@required}}
           @renderInPlace={{this.renderInPlace}}
           @disabled={{@disabled}}
+          @incompleteTypeWarningSkin={{@incompleteTypeWarningSkin}}
         />
       {{/if}}
       {{#if @selectedType.subType.subTypes.length}}
@@ -77,6 +80,7 @@ export default class BesluitTypePluginBesluitTypeSelectComponent extends Compone
           @required={{@required}}
           @renderInPlace={{this.renderInPlace}}
           @disabled={{@disabled}}
+          @incompleteTypeWarningSkin={{@incompleteTypeWarningSkin}}
         />
       {{/if}}
     </div>

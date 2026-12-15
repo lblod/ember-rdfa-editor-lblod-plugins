@@ -258,6 +258,7 @@ export default class DocumentInformationTab extends Component<Sig> {
             required=this.requireBesluitType
             renderInPlace=false
             disabled=(not this.hasBesluit)
+            incompleteTypeWarningSkin='error'
           )
           BesluitTopic=(component
             BesluitTopicField
