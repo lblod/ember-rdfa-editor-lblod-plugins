@@ -18,6 +18,7 @@ interface Sig {
     required?: boolean;
     renderInPlace?: boolean;
     disabled?: boolean;
+    incompleteTypeWarningSkin?: 'warning' | 'error' | 'info' | 'success';
   };
   Element: HTMLDivElement;
 }
@@ -42,6 +43,10 @@ export default class BesluitTypePluginBesluitTypeSelectComponent extends Compone
       besluitType.label.toLowerCase().includes(lowerTerm),
     );
   };
+
+  get warningSkin() {
+    return this.args.incompleteTypeWarningSkin ?? 'warning';
+  }
 
   <template>
     <div ...attributes>
@@ -72,7 +77,7 @@ export default class BesluitTypePluginBesluitTypeSelectComponent extends Compone
         <AuAlert
           @icon={{AlertTriangleIcon}}
           @title={{t 'besluit-type-plugin.alert-title'}}
-          @skin='warning'
+          @skin={{this.warningSkin}}
           @size='small'
           class='au-u-margin-bottom-none au-u-margin-top-small'
         >

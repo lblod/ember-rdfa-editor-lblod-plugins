@@ -194,6 +194,7 @@ import { insertRoadsignRegulation } from '@lblod/ember-rdfa-editor-lblod-plugins
 import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/date/insert-entry';
 import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/insert-entry';
 import { structureDndPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/structure-dnd';
+import { documentInformationTab } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-information/tab';
 
 export default class BesluitSampleController extends Controller {
   queryParams = ['editableNodes'];
@@ -276,6 +277,11 @@ export default class BesluitSampleController extends Controller {
           insertLpdc({ config: this.config.lpdc }),
           insertPlaceholder({ intl: this.intl }),
         ],
+      }),
+      documentInformationTab({
+        besluitTypeOptions: this.config.besluitType,
+        besluitTopicOptions: this.config.besluitTopic,
+        besluitTargetGroupOptions: this.config.besluitTargetGroup,
       }),
       devToolsTab({ optionGeneratorConfig: this.optionGeneratorConfig }),
     ];
