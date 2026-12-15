@@ -28,3 +28,18 @@
 .say-document-validation__developer-card {
   height: fit-content;
 }
+
+.say-document-validation__tab-error {
+  background-color: var(--au-orange-200);
+  border: 1px solid var(--au-orange-300);
+}
+
+.say-document-validation__tab-icon-error {
+  vertical-align: middle;
+  background-color: var(--au-orange-500);
+  color: var(--au-white);
+  border-radius: 50%;
+  width: 2.8rem;
+  height: 2.8rem;
+  padding: 0.7rem;
+}

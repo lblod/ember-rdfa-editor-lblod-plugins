@@ -48,6 +48,7 @@ type Rule =
 export interface DocumentValidationPluginArgs {
   documentShape: string;
   rules: Rule[];
+  enableDeveloperInfo?: boolean;
 }
 
 type PropertyWithError = {

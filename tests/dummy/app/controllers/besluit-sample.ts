@@ -194,6 +194,7 @@ import { insertRoadsignRegulation } from '@lblod/ember-rdfa-editor-lblod-plugins
 import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/date/insert-entry';
 import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/insert-entry';
 import { structureDndPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/structure-dnd';
+import { documentValidationTab } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-validation-plugin/tab';
 
 export default class BesluitSampleController extends Controller {
   queryParams = ['editableNodes'];
@@ -278,6 +279,9 @@ export default class BesluitSampleController extends Controller {
         ],
       }),
       devToolsTab({ optionGeneratorConfig: this.optionGeneratorConfig }),
+      documentValidationTab({
+        config: this.config.documentValidation,
+      }),
     ];
   }
 
