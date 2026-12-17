@@ -26,6 +26,9 @@ type Violation =
       buttonTitle: string;
     }
   | {
+      sendEmailTo: string;
+    }
+  | {
       helpText: string;
     };
 export type DocumentValidationRuleLevel = 'error' | 'warning' | 'info';

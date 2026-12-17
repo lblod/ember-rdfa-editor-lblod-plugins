@@ -565,6 +565,7 @@ document-validation-plugin:
   developer-modal-title: Developer info
   developer-modal-button: Close
   no-errors-found: No validation errors were detected.
+  send-email: Contact us
   tab-title: Document validation
   validate-button: Validate Document
 

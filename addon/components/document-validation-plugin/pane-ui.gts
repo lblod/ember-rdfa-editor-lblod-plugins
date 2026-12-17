@@ -10,6 +10,7 @@ import { selectNodeBySubject } from '@lblod/ember-rdfa-editor/commands/_private/
 import { on } from '@ember/modifier';
 import { fn } from '@ember/helper';
 import AuButton from '@appuniversum/ember-appuniversum/components/au-button';
+import { EnvelopeIcon } from '@appuniversum/ember-appuniversum/components/icons/envelope';
 import { ExternalLinkIcon } from '@appuniversum/ember-appuniversum/components/icons/external-link';
 import t from 'ember-intl/helpers/t';
 import { eq } from 'ember-truth-helpers';
@@ -101,6 +102,12 @@ export default class DocumentValidationPaneUICard extends Component<Sig> {
       (a, b) => criticality[a.level] - criticality[b.level],
     );
   }
+  sendEmailTo = (email: string) => {
+    if (typeof window !== 'undefined') {
+      window.location.href = `mailto:${email}`;
+    }
+  };
+
   goToSubject = (subject: string) => {
     this.controller.doCommand(selectNodeBySubject({ subject }), {
       view: this.controller.mainEditorView,
@@ -245,6 +252,16 @@ export default class DocumentValidationPaneUICard extends Component<Sig> {
                       (fn this.doActionAndTriggerValidation error.rule.action)
                     }}
                   >{{error.rule.buttonTitle}}</AuButton>
+                {{/if}}
+                {{#if (hasProperty error.rule 'sendEmailTo')}}
+                  <AuButton
+                    class='au-u-padding-left-none au-u-padding-right-none au-u-flex--start'
+                    @icon={{EnvelopeIcon}}
+                    @skin='link'
+                    @width='block'
+                    title={{error.rule.sendEmailTo}}
+                    {{on 'click' (fn this.sendEmailTo error.rule.sendEmailTo)}}
+                  >{{t 'document-validation-plugin.send-email'}}</AuButton>
                 {{/if}}
 
               {{/if}}

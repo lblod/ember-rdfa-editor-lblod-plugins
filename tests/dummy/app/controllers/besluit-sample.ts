@@ -589,6 +589,7 @@ export default class BesluitSampleController extends Controller {
                 action: (controller: SayController) =>
                   insertArticleContainerAtCursor(controller, this.intl),
                 buttonTitle: 'Insert article container',
+                sendEmailTo: 'abc@abc.com',
               },
             },
           },

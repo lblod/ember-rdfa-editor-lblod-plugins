@@ -564,6 +564,7 @@ document-validation-plugin:
   developer-modal-title: Ontwikkelaarsinformatie
   developer-modal-button: Sluiten
   no-errors-found: Er werden geen validatiefouten gedetecteerd.
+  send-email: Contacteer ons
   tab-title: Documentvalidatie
   validate-button: Document valideren
 
