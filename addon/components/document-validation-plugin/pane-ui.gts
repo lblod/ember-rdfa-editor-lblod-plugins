@@ -11,7 +11,6 @@ import { fn } from '@ember/helper';
 import AuButton from '@appuniversum/ember-appuniversum/components/au-button';
 import { ExternalLinkIcon } from '@appuniversum/ember-appuniversum/components/icons/external-link';
 import t from 'ember-intl/helpers/t';
-import { and } from 'ember-truth-helpers';
 import ValidationReport from 'rdf-validate-shacl/src/validation-report';
 import { CircleInfoIcon } from '@appuniversum/ember-appuniversum/components/icons/circle-info';
 import { SettingsIcon } from '@appuniversum/ember-appuniversum/components/icons/settings';
@@ -200,10 +199,12 @@ export default class DocumentValidationPaneUICard extends Component<Sig> {
           </div>
           <div>
             <AuHeading @skin='6'>{{error.message}}
-              {{#if (and error.rule (hasProperty error.rule 'helpText'))}}
-                <span title={{error.rule.helpText}}>
-                  <AuIcon @icon={{CircleInfoIcon}} />
-                </span>
+              {{#if error.rule}}
+                {{#if (hasProperty error.rule 'helpText')}}
+                  <span title={{error.rule.helpText}}>
+                    <AuIcon @icon={{CircleInfoIcon}} />
+                  </span>
+                {{/if}}
               {{/if}}</AuHeading>
             <div>
               <AuButton
@@ -235,7 +236,9 @@ export default class DocumentValidationPaneUICard extends Component<Sig> {
         </div>
       {{else}}
         <div class='au-u-flex au-u-flex--vertical-center au-u-flex--column'>
-          <p>{{t 'document-validation-plugin.no-errors-found'}}</p>
+          <p class='au-u-muted au-u-italic'>{{t
+              'document-validation-plugin.no-errors-found'
+            }}</p>
           <AuButton
             @skin='link'
             @icon={{RenewIcon}}
