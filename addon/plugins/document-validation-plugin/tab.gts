@@ -30,10 +30,10 @@ export const documentValidationTab = ({
 }: {
   id?: string;
   config: DocumentValidationPluginArgs;
-  intl?: IntlService;
+  intl: IntlService;
 }): EditorTab => ({
   id,
-  title: intl?.t('document-validation-plugin.tab-title'),
+  title: intl.t('document-validation-plugin.tab-title'),
   icon: AlertTriangleIcon,
   badge: documentValidationErrorsBadge,
   panelContent: <template>
