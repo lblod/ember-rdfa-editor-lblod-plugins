@@ -281,6 +281,7 @@ export default class BesluitSampleController extends Controller {
       devToolsTab({ optionGeneratorConfig: this.optionGeneratorConfig }),
       documentValidationTab({
         config: this.config.documentValidation,
+        intl: this.intl,
       }),
     ];
   }

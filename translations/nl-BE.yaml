@@ -564,7 +564,8 @@ document-validation-plugin:
   developer-modal-title: Ontwikkelaarsinformatie
   developer-modal-button: Sluiten
   no-errors-found: Er werden geen validatiefouten gedetecteerd.
-  validate-button: Dokument validieren
+  tab-title: Documentvalidatie
+  validate-button: Document valideren
 
 placeholder-utils-plugin:
   card-title: Plaatshouder bewerken

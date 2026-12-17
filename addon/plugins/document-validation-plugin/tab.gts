@@ -9,6 +9,7 @@ import {
   documentValidationPluginKey,
   type DocumentValidationPluginArgs,
 } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-validation-plugin';
+import IntlService from 'ember-intl/services/intl';
 
 const documentValidationErrorsBadge = (controller: SayController) => {
   const state = documentValidationPluginKey.getState(
@@ -25,12 +26,14 @@ const documentValidationErrorsBadge = (controller: SayController) => {
 export const documentValidationTab = ({
   id,
   config,
+  intl,
 }: {
   id?: string;
   config: DocumentValidationPluginArgs;
+  intl?: IntlService;
 }): EditorTab => ({
   id,
-  title: 'Document Validation',
+  title: intl?.t('document-validation-plugin.tab-title'),
   icon: AlertTriangleIcon,
   badge: documentValidationErrorsBadge,
   panelContent: <template>

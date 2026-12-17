@@ -166,7 +166,7 @@ export default class DocumentValidationPaneUICard extends Component<Sig> {
   }
 
   <template>
-    {{#if (and @enableDeveloperInfo this.documentValidationErrors)}}
+    {{#if this.documentValidationErrors}}
       <AuButton
         @skin='link'
         @icon={{RenewIcon}}
