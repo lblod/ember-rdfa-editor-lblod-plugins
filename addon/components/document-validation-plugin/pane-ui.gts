@@ -18,6 +18,8 @@ import { SettingsIcon } from '@appuniversum/ember-appuniversum/components/icons/
 import { tracked } from '@glimmer/tracking';
 import AuModal from '@appuniversum/ember-appuniversum/components/au-modal';
 import AuHeading from '@appuniversum/ember-appuniversum/components/au-heading';
+import { RenewIcon } from '@appuniversum/ember-appuniversum/components/icons/renew';
+import { action } from '@ember/object';
 
 interface Sig {
   Args: {
@@ -39,6 +41,17 @@ function hasProperty<
 
 export default class DocumentValidationPaneUICard extends Component<Sig> {
   @tracked developerModalOpen = false;
+  @action
+  async validateDocument() {
+    const controller = this.args.controller;
+    if (!controller) return;
+    const pluginState = documentValidationPluginKey.getState(
+      controller.mainEditorView.state,
+    );
+    if (!pluginState) return;
+    const { validationCallback } = pluginState;
+    await validationCallback(controller.mainEditorView, controller.htmlContent);
+  }
   get controller() {
     return this.args.controller;
   }
@@ -155,13 +168,22 @@ export default class DocumentValidationPaneUICard extends Component<Sig> {
   <template>
     {{#if (and @enableDeveloperInfo this.documentValidationErrors)}}
       <AuButton
-        @icon={{SettingsIcon}}
-        @iconAlignment='left'
         @skin='link'
-        {{on 'click' this.openDeveloperModal}}
-      />
+        @icon={{RenewIcon}}
+        {{on 'click' this.validateDocument}}
+      >
+        {{t 'document-validation-plugin.validate-button'}}
+      </AuButton>
+      {{#if @enableDeveloperInfo}}
+        <AuButton
+          @icon={{SettingsIcon}}
+          @iconAlignment='left'
+          @skin='link'
+          {{on 'click' this.openDeveloperModal}}
+        />
+      {{/if}}
     {{/if}}
-    <div>
+    <div class='document-validation-plugin--width-full'>
       {{#each
         (this.dedupeDocumentValidationErrors this.documentValidationErrors)
         as |error|
@@ -210,6 +232,17 @@ export default class DocumentValidationPaneUICard extends Component<Sig> {
               {{/if}}
             </div>
           </div>
+        </div>
+      {{else}}
+        <div class='au-u-flex au-u-flex--vertical-center au-u-flex--column'>
+          <p>{{t 'document-validation-plugin.no-errors-found'}}</p>
+          <AuButton
+            @skin='link'
+            @icon={{RenewIcon}}
+            {{on 'click' this.validateDocument}}
+          >
+            {{t 'document-validation-plugin.validate-button'}}
+          </AuButton>
         </div>
       {{/each}}
     </div>
