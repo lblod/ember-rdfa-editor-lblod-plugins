@@ -28,3 +28,46 @@
 .say-document-validation__developer-card {
   height: fit-content;
 }
+
+.say-document-validation__rule-violation {
+  background-color: var(--au-orange-200);
+  border: 1px solid var(--au-orange-300);
+
+  .say-document-validation__rule-violation-icon {
+    vertical-align: middle;
+    background-color: var(--au-orange-500);
+    color: white;
+    border-radius: 50%;
+    width: 2.8rem;
+    height: 2.8rem;
+    padding: 0.7rem;
+  }
+}
+
+.say-document-validation__rule-violation--warning {
+  background-color: var(--au-orange-200);
+  border-color: var(--au-orange-300);
+}
+
+.say-document-validation__rule-violation--error {
+  background-color: var(--au-red-200);
+  border-color: var(--au-red-300);
+
+  .say-document-validation__rule-violation-icon {
+    background-color: var(--au-red-600);
+  }
+}
+
+.say-document-validation__rule-violation--info {
+  background-color: var(--au-gray-200);
+  border-color: var(--au-gray-300);
+
+  .say-document-validation__rule-violation-icon {
+    background-color: white;
+    color: black;
+  }
+}
+
+.document-validation-plugin--width-full {
+  width: 100%;
+}

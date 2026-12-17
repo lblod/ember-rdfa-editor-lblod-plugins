@@ -564,6 +564,10 @@ document-validation-plugin:
   decision-node-not-found: Please put the cursor inside a decision node
   developer-modal-title: Developer info
   developer-modal-button: Close
+  no-errors-found: No validation errors were detected.
+  send-email: Contact us
+  tab-title: Validation errors
+  validate-button: Validate Document
 
 placeholder-utils-plugin:
   card-title: Edit placeholder

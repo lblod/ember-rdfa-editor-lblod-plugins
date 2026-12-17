@@ -194,6 +194,8 @@ import { insertRoadsignRegulation } from '@lblod/ember-rdfa-editor-lblod-plugins
 import { insertDate } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/variable-plugin/date/insert-entry';
 import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/worship-plugin/insert-entry';
 import { structureDndPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/structure-dnd';
+import type { DocumentValidationPluginArgs } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-validation-plugin';
+import { documentValidationTab } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-validation-plugin/tab';
 
 export default class BesluitSampleController extends Controller {
   queryParams = ['editableNodes'];
@@ -278,6 +280,10 @@ export default class BesluitSampleController extends Controller {
         ],
       }),
       devToolsTab({ optionGeneratorConfig: this.optionGeneratorConfig }),
+      documentValidationTab({
+        config: this.config.documentValidation,
+        intl: this.intl,
+      }),
     ];
   }
 
@@ -525,6 +531,7 @@ export default class BesluitSampleController extends Controller {
           {
             shaclRule:
               'https://data.vlaanderen.be/shacl/besluit-publicatie#besluit-title-validation',
+            level: 'error',
             violations: {
               'http://www.w3.org/ns/shacl#MaxCountConstraintComponent': {
                 helpText:
@@ -540,6 +547,7 @@ export default class BesluitSampleController extends Controller {
           {
             shaclRule:
               'https://data.vlaanderen.be/shacl/besluit-publicatie#besluit-description-validation',
+            level: 'warning',
             violations: {
               'http://www.w3.org/ns/shacl#MaxCountConstraintComponent': {
                 helpText:
@@ -555,6 +563,7 @@ export default class BesluitSampleController extends Controller {
           {
             shaclRule:
               'https://data.vlaanderen.be/shacl/besluit-publicatie#besluit-motivering-validation',
+            level: 'info',
             violations: {
               'http://www.w3.org/ns/shacl#MaxCountConstraintComponent': {
                 helpText:
@@ -570,6 +579,7 @@ export default class BesluitSampleController extends Controller {
           {
             shaclRule:
               'https://data.vlaanderen.be/shacl/besluit-publicatie#besluit-article-container-validation',
+            level: 'info',
             violations: {
               'http://www.w3.org/ns/shacl#MaxCountConstraintComponent': {
                 helpText:
@@ -579,12 +589,13 @@ export default class BesluitSampleController extends Controller {
                 action: (controller: SayController) =>
                   insertArticleContainerAtCursor(controller, this.intl),
                 buttonTitle: 'Insert article container',
+                sendEmailTo: 'abc@abc.com',
               },
             },
           },
         ],
         documentShape: getShapeOfDocumentType('decision'),
-      },
+      } satisfies DocumentValidationPluginArgs,
     };
   }
 
