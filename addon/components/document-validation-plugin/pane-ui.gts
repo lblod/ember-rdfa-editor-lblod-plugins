@@ -3,6 +3,7 @@ import { SayController } from '@lblod/ember-rdfa-editor';
 import AuCard from '@appuniversum/ember-appuniversum/components/au-card';
 import { documentValidationPluginKey } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-validation-plugin';
 import AuIcon from '@appuniversum/ember-appuniversum/components/au-icon';
+import { CloseFilledIcon } from '@appuniversum/ember-appuniversum/components/icons/close-filled';
 import { AlertTriangleIcon } from '@appuniversum/ember-appuniversum/components/icons/alert-triangle';
 import { PlusIcon } from '@appuniversum/ember-appuniversum/components/icons/plus';
 import { selectNodeBySubject } from '@lblod/ember-rdfa-editor/commands/_private/rdfa-commands/select-node-by-subject';
@@ -11,6 +12,7 @@ import { fn } from '@ember/helper';
 import AuButton from '@appuniversum/ember-appuniversum/components/au-button';
 import { ExternalLinkIcon } from '@appuniversum/ember-appuniversum/components/icons/external-link';
 import t from 'ember-intl/helpers/t';
+import { eq } from 'ember-truth-helpers';
 import ValidationReport from 'rdf-validate-shacl/src/validation-report';
 import { CircleInfoIcon } from '@appuniversum/ember-appuniversum/components/icons/circle-info';
 import { SettingsIcon } from '@appuniversum/ember-appuniversum/components/icons/settings';
@@ -74,20 +76,30 @@ export default class DocumentValidationPaneUICard extends Component<Sig> {
 
     const documentValidationErrors = propertiesWithErrors.map((property) => {
       const rule = rules.find((rule) => property?.shape === rule.shaclRule);
+      const level = rule?.level ?? 'warning';
       if (rule && 'violations' in rule) {
         const rulePerConstraint = rule.violations[property?.constraint];
         return {
           ...property,
           rule: rulePerConstraint,
+          level,
         };
       } else {
         return {
           ...property,
           rule: rule,
+          level,
         };
       }
     });
-    return documentValidationErrors;
+    const criticality: Record<string, number> = {
+      error: 0,
+      warning: 1,
+      info: 2,
+    };
+    return documentValidationErrors.sort(
+      (a, b) => criticality[a.level] - criticality[b.level],
+    );
   }
   goToSubject = (subject: string) => {
     this.controller.doCommand(selectNodeBySubject({ subject }), {
@@ -188,13 +200,18 @@ export default class DocumentValidationPaneUICard extends Component<Sig> {
         as |error|
       }}
         <div
-          class='say-document-validation__tab-error au-u-flex au-u-padding-small au-u-margin-bottom-small'
+          class='say-document-validation__rule-violation say-document-validation__rule-violation--{{error.level}}
+            au-u-flex au-u-padding-small au-u-margin-bottom-small'
         >
           <div class='au-u-margin-right-small'>
             <AuIcon
-              @icon={{AlertTriangleIcon}}
+              @icon={{if
+                (eq error.level 'error')
+                CloseFilledIcon
+                (if (eq error.level 'info') CircleInfoIcon AlertTriangleIcon)
+              }}
               @ariaHidden={{true}}
-              class='say-document-validation__tab-icon-error'
+              class='say-document-validation__rule-violation-icon'
             />
           </div>
           <div>

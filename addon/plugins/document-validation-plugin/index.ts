@@ -28,20 +28,25 @@ type Violation =
   | {
       helpText: string;
     };
+export type DocumentValidationRuleLevel = 'error' | 'warning' | 'info';
+
 type Rule =
   | {
       shaclRule: string;
+      level?: DocumentValidationRuleLevel;
       violations: {
         [key: string]: Violation;
       };
     }
   | {
       shaclRule: string;
+      level?: DocumentValidationRuleLevel;
       action: (controller: SayController, report: ValidationReport) => void;
       buttonTitle: string;
     }
   | {
       shaclRule: string;
+      level?: DocumentValidationRuleLevel;
       helpText: string;
     };
 
