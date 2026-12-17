@@ -566,7 +566,7 @@ document-validation-plugin:
   developer-modal-button: Close
   no-errors-found: No validation errors were detected.
   send-email: Contact us
-  tab-title: Document validation
+  tab-title: Validation errors
   validate-button: Validate Document
 
 placeholder-utils-plugin:

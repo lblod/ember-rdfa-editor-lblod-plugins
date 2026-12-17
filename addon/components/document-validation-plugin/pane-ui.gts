@@ -102,12 +102,6 @@ export default class DocumentValidationPaneUICard extends Component<Sig> {
       (a, b) => criticality[a.level] - criticality[b.level],
     );
   }
-  sendEmailTo = (email: string) => {
-    if (typeof window !== 'undefined') {
-      window.location.href = `mailto:${email}`;
-    }
-  };
-
   goToSubject = (subject: string) => {
     this.controller.doCommand(selectNodeBySubject({ subject }), {
       view: this.controller.mainEditorView,
@@ -254,14 +248,14 @@ export default class DocumentValidationPaneUICard extends Component<Sig> {
                   >{{error.rule.buttonTitle}}</AuButton>
                 {{/if}}
                 {{#if (hasProperty error.rule 'sendEmailTo')}}
-                  <AuButton
-                    class='au-u-padding-left-none au-u-padding-right-none au-u-flex--start'
-                    @icon={{EnvelopeIcon}}
-                    @skin='link'
-                    @width='block'
+                  <a
+                    class='au-c-button au-c-button--link au-u-padding-left-none au-u-padding-right-none au-u-flex--start'
+                    href='mailto:{{error.rule.sendEmailTo}}'
                     title={{error.rule.sendEmailTo}}
-                    {{on 'click' (fn this.sendEmailTo error.rule.sendEmailTo)}}
-                  >{{t 'document-validation-plugin.send-email'}}</AuButton>
+                  >
+                    <AuIcon @icon={{EnvelopeIcon}} @ariaHidden={{true}} />
+                    {{t 'document-validation-plugin.send-email'}}
+                  </a>
                 {{/if}}
 
               {{/if}}
