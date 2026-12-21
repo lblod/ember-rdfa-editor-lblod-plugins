@@ -15,7 +15,12 @@ const documentValidationErrorsBadge = (controller: SayController) => {
   const state = documentValidationPluginKey.getState(
     controller.mainEditorState,
   );
-  const count = state?.propertiesWithErrors?.length;
+  // Info-level properties are not counted as a problem on the tab badge
+  const count = state?.propertiesWithErrors?.filter(
+    (property) =>
+      state.rules.find((rule) => rule.shaclRule === property.shape)?.level !==
+      'info',
+  ).length;
   if (!count) {
     return undefined;
   }
