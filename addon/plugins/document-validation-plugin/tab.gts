@@ -43,6 +43,7 @@ export const documentValidationTab = ({
       <DocumentValidationPaneUICard
         @controller={{@controller}}
         @enableDeveloperInfo={{config.enableDeveloperInfo}}
+        @showRulesWithoutErrors={{config.showRulesWithoutErrors}}
       />
     </div>
   </template> satisfies TOC<{ Args: { controller: SayController } }>,

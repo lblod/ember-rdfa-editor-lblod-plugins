@@ -527,6 +527,7 @@ export default class BesluitSampleController extends Controller {
       },
       documentValidation: {
         enableDeveloperInfo: true,
+        showRulesWithoutErrors: true,
         rules: [
           {
             shaclRule:

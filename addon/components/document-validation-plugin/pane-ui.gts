@@ -13,7 +13,7 @@ import AuButton from '@appuniversum/ember-appuniversum/components/au-button';
 import { EnvelopeIcon } from '@appuniversum/ember-appuniversum/components/icons/envelope';
 import { ExternalLinkIcon } from '@appuniversum/ember-appuniversum/components/icons/external-link';
 import t from 'ember-intl/helpers/t';
-import { eq } from 'ember-truth-helpers';
+import { eq, not, or } from 'ember-truth-helpers';
 import ValidationReport from 'rdf-validate-shacl/src/validation-report';
 import { CircleInfoIcon } from '@appuniversum/ember-appuniversum/components/icons/circle-info';
 import { SettingsIcon } from '@appuniversum/ember-appuniversum/components/icons/settings';
@@ -21,12 +21,14 @@ import { tracked } from '@glimmer/tracking';
 import AuModal from '@appuniversum/ember-appuniversum/components/au-modal';
 import AuHeading from '@appuniversum/ember-appuniversum/components/au-heading';
 import { RenewIcon } from '@appuniversum/ember-appuniversum/components/icons/renew';
+import { CheckIcon } from '@appuniversum/ember-appuniversum/components/icons/check';
 import { action } from '@ember/object';
 
 interface Sig {
   Args: {
     controller: SayController;
     enableDeveloperInfo?: boolean;
+    showRulesWithoutErrors?: boolean;
   };
 }
 
@@ -177,8 +179,17 @@ export default class DocumentValidationPaneUICard extends Component<Sig> {
     }));
   }
 
+  get hasRunValidation() {
+    return Boolean(this.validationState?.report);
+  }
+  get propertiesWithoutErrors() {
+    if (!this.validationState) return [];
+    const { propertiesWithoutErrors } = this.validationState;
+    return propertiesWithoutErrors;
+  }
+
   <template>
-    {{#if this.documentValidationErrors}}
+    {{#if (or this.documentValidationErrors (not this.hasRunValidation))}}
       <AuButton
         @skin='link'
         @icon={{RenewIcon}}
@@ -263,19 +274,39 @@ export default class DocumentValidationPaneUICard extends Component<Sig> {
           </div>
         </div>
       {{else}}
-        <div class='au-u-flex au-u-flex--vertical-center au-u-flex--column'>
-          <p class='au-u-muted au-u-italic'>{{t
-              'document-validation-plugin.no-errors-found'
-            }}</p>
-          <AuButton
-            @skin='link'
-            @icon={{RenewIcon}}
-            {{on 'click' this.validateDocument}}
-          >
-            {{t 'document-validation-plugin.validate-button'}}
-          </AuButton>
-        </div>
+        {{#unless @showRulesWithoutErrors}}
+          <div class='au-u-flex au-u-flex--vertical-center au-u-flex--column'>
+            <p class='au-u-muted au-u-italic'>{{t
+                'document-validation-plugin.no-errors-found'
+              }}</p>
+            <AuButton
+              @skin='link'
+              @icon={{RenewIcon}}
+              {{on 'click' this.validateDocument}}
+            >
+              {{t 'document-validation-plugin.validate-button'}}
+            </AuButton>
+          </div>
+        {{/unless}}
       {{/each}}
+      {{#if @showRulesWithoutErrors}}
+        {{#each this.propertiesWithoutErrors as |propertyWithoutError|}}
+          <div
+            class='say-document-validation__rule-violation say-document-validation__rule-violation--success au-u-flex au-u-padding-small au-u-margin-bottom-small'
+          >
+            <div class='au-u-margin-right-small'>
+              <AuIcon
+                @icon={{CheckIcon}}
+                @ariaHidden={{true}}
+                class='say-document-validation__rule-violation-icon'
+              />
+            </div>
+            <div>
+              <AuHeading @skin='6'>{{propertyWithoutError.message}}</AuHeading>
+            </div>
+          </div>
+        {{/each}}
+      {{/if}}
     </div>
     {{#if @enableDeveloperInfo}}
       <AuModal

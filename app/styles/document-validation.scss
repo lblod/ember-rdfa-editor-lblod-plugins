@@ -68,6 +68,16 @@
   }
 }
 
+.say-document-validation__rule-violation--success {
+  background-color: var(--au-green-200);
+  border-color: var(--au-green-300);
+
+  .say-document-validation__rule-violation-icon {
+    background-color: var(--au-green-700);
+    color: white;
+  }
+}
+
 .document-validation-plugin--width-full {
   width: 100%;
 }
