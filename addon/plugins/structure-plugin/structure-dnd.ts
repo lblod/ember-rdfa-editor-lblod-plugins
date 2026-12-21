@@ -101,13 +101,15 @@ const GHOST_CLASS = 'say-structure-drag-ghost';
 const GHOST_INVALID_CLASS = 'say-structure-drag-ghost--invalid';
 let dragGhost: { overlay: HTMLElement } | null = null;
 
-// 1x1 transparent GIF used to suppress the native drag ghost, the same approach as react-dnd
-let emptyImage: HTMLImageElement | undefined;
-function getEmptyImage(): HTMLImageElement {
+// 1x1 transparent canvas used to suppress the native drag ghost; I was seeing a race condition where the browser didn't
+// decode the 1x1 image before the first drag started and then the native image was shown so I changed to a canvas where
+// that shouldn't happen
+let emptyImage: HTMLCanvasElement | undefined;
+function getEmptyImage(): HTMLCanvasElement {
   if (!emptyImage) {
-    emptyImage = new Image(1, 1);
-    emptyImage.src =
-      'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+    emptyImage = document.createElement('canvas');
+    emptyImage.width = 1;
+    emptyImage.height = 1;
   }
   return emptyImage;
 }
@@ -118,7 +120,7 @@ function setStructureDragGhost(
   info: { node: PNode; pos: number },
 ): void {
   const dataTransfer = event.dataTransfer;
-  const source = view.nodeDOM(info.pos);
+  const source = view.nodeDOM(info.pos) as Element;
   if (!dataTransfer || !(source instanceof HTMLElement)) {
     return;
   }
@@ -156,15 +158,19 @@ function dragstartStructure(
   view: EditorView,
   event: DragEvent,
 ): { node: PNode; pos: number } | null {
-  const target = event.target;
-  if (!(target instanceof HTMLElement)) {
+  const rawTarget = event.target;
+  if (!(rawTarget instanceof Node)) {
     return null;
   }
-  // Avoid dragging by the title or content, as this would disabled text selections inside of them
-  if (
-    target.closest('.say-structure__content') ||
-    target.closest('.say-structure__title')
-  ) {
+  // This fires when the selection is the text node of the title of a structure, and we want
+  // to get its parent
+  const target =
+    rawTarget instanceof HTMLElement ? rawTarget : rawTarget.parentElement;
+  if (!target) {
+    return null;
+  }
+  // Avoid dragging by the content, as this would disable text selections inside of it
+  if (target.closest('.say-structure__content')) {
     return null;
   }
   const info = structureAtDomPosition(view, target);
@@ -174,7 +180,7 @@ function dragstartStructure(
 // Tries to find the structure at the dom position of the drag, either directly as the node selection or the container of it
 function structureAtDomPosition(
   view: EditorView,
-  target: HTMLElement,
+  target: Element,
 ): { node: PNode; pos: number } | null {
   let pos: number;
   try {
