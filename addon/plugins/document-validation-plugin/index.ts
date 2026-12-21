@@ -26,28 +26,38 @@ type Violation =
       buttonTitle: string;
     }
   | {
+      sendEmailTo: string;
+    }
+  | {
       helpText: string;
     };
+export type DocumentValidationRuleLevel = 'error' | 'warning' | 'info';
+
 type Rule =
   | {
       shaclRule: string;
+      level?: DocumentValidationRuleLevel;
       violations: {
         [key: string]: Violation;
       };
     }
   | {
       shaclRule: string;
+      level?: DocumentValidationRuleLevel;
       action: (controller: SayController, report: ValidationReport) => void;
       buttonTitle: string;
     }
   | {
       shaclRule: string;
+      level?: DocumentValidationRuleLevel;
       helpText: string;
     };
 
 export interface DocumentValidationPluginArgs {
   documentShape: string;
   rules: Rule[];
+  enableDeveloperInfo?: boolean;
+  showRulesWithoutErrors?: boolean;
 }
 
 type PropertyWithError = {
