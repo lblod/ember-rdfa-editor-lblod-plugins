@@ -35,7 +35,6 @@
 
   .say-document-validation__rule-violation-icon {
     vertical-align: middle;
-    background-color: var(--au-orange-500);
     color: white;
     border-radius: 50%;
     width: 2.8rem;
@@ -47,6 +46,10 @@
 .say-document-validation__rule-violation--warning {
   background-color: var(--au-orange-200);
   border-color: var(--au-orange-300);
+
+  .say-document-validation__rule-violation-icon {
+    background-color: var(--au-orange-500);
+  }
 }
 
 .say-document-validation__rule-violation--error {
@@ -73,8 +76,7 @@
   border-color: var(--au-green-300);
 
   .say-document-validation__rule-violation-icon {
-    background-color: var(--au-green-700);
-    color: white;
+    background-color: var(--au-green-500);
   }
 }
 
