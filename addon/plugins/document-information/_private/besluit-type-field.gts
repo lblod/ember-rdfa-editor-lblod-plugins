@@ -15,6 +15,7 @@ interface BesluitTypeFieldSig {
     required?: boolean;
     renderInPlace?: boolean;
     disabled?: boolean;
+    incompleteTypeWarningSkin?: 'warning' | 'error' | 'info' | 'success';
   };
   Element: HTMLDivElement;
 }
@@ -33,6 +34,7 @@ const BesluitTypeField: TemplateOnlyComponent<BesluitTypeFieldSig> = <template>
         @required={{@required}}
         @renderInPlace={{@renderInPlace}}
         @disabled={{@disabled}}
+        @incompleteTypeWarningSkin={{@incompleteTypeWarningSkin}}
       />
     {{else}}
       <AuLoader @hideMessage={{true}}>{{t 'common.loading'}}</AuLoader>

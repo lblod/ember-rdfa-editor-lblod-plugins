@@ -196,6 +196,7 @@ import { insertWorship } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/wo
 import { structureDndPlugin } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/structure-plugin/structure-dnd';
 import type { DocumentValidationPluginArgs } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-validation-plugin';
 import { documentValidationTab } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-validation-plugin/tab';
+import { documentInformationTab } from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-information/tab';
 
 export default class BesluitSampleController extends Controller {
   queryParams = ['editableNodes'];
@@ -278,6 +279,11 @@ export default class BesluitSampleController extends Controller {
           insertLpdc({ config: this.config.lpdc }),
           insertPlaceholder({ intl: this.intl }),
         ],
+      }),
+      documentInformationTab({
+        besluitTypeOptions: this.config.besluitType,
+        besluitTopicOptions: this.config.besluitTopic,
+        besluitTargetGroupOptions: this.config.besluitTargetGroup,
       }),
       devToolsTab({ optionGeneratorConfig: this.optionGeneratorConfig }),
       documentValidationTab({

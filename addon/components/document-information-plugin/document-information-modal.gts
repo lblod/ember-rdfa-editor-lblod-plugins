@@ -27,8 +27,8 @@ import {
   getCurrentBesluitRange,
   getCurrentBesluitURI,
 } from '@lblod/ember-rdfa-editor-lblod-plugins/utils/decision-utils';
-import BesluitTypeField from './_private/besluit-type-field';
-import BesluitTopicField from './_private/besluit-topic-field';
+import BesluitTypeField from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-information/_private/besluit-type-field';
+import BesluitTopicField from '@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-information/_private/besluit-topic-field';
 import { WithBoundArgs } from '@glint/template';
 import { not } from 'ember-truth-helpers';
 import {
