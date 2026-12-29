@@ -44,11 +44,18 @@ export function structureDndPlugin(): ProsePlugin {
           return true;
         },
         dragend(view) {
+          clearDragGhost();
           draggedInfos.delete(view);
           return false;
         },
+        dragover(view, event) {
+          return structureDrop(view, event, false);
+        },
         drop(view, event) {
-          return structureDrop(view, event);
+          const handled = structureDrop(view, event, true);
+          draggedInfos.delete(view);
+          clearDragGhost();
+          return handled;
         },
       },
     },
@@ -84,22 +91,86 @@ function setStructureDragging(
     slice: dragSlice,
     node: NodeSelection.create(view.state.doc, info.pos),
   };
+  setStructureDragGhost(view, event, info);
   return dragSlice;
+}
+
+const GHOST_OFFSET_X = 12;
+const GHOST_OFFSET_Y = 16;
+const GHOST_CLASS = 'say-structure-drag-ghost';
+const GHOST_INVALID_CLASS = 'say-structure-drag-ghost--invalid';
+let dragGhost: { overlay: HTMLElement } | null = null;
+
+// 1x1 transparent canvas used to suppress the native drag ghost; I was seeing a race condition where the browser didn't
+// decode the 1x1 image before the first drag started and then the native image was shown so I changed to a canvas where
+// that shouldn't happen
+let emptyImage: HTMLCanvasElement | undefined;
+function getEmptyImage(): HTMLCanvasElement {
+  if (!emptyImage) {
+    emptyImage = document.createElement('canvas');
+    emptyImage.width = 1;
+    emptyImage.height = 1;
+  }
+  return emptyImage;
+}
+
+function setStructureDragGhost(
+  view: EditorView,
+  event: DragEvent,
+  info: { node: PNode; pos: number },
+): void {
+  const dataTransfer = event.dataTransfer;
+  const source = view.nodeDOM(info.pos) as Element;
+  if (!dataTransfer || !(source instanceof HTMLElement)) {
+    return;
+  }
+  clearDragGhost();
+  dataTransfer.setDragImage(getEmptyImage(), 0, 0);
+  const overlay = document.createElement('div');
+  overlay.className = GHOST_CLASS;
+  overlay.style.cssText = `position: fixed; top: 0; left: 0; width: ${source.offsetWidth}px;`;
+  const clone = source.cloneNode(true) as HTMLElement;
+  clone.style.margin = '0';
+  overlay.appendChild(clone);
+  document.body.appendChild(overlay);
+  updateDragGhost(event, true);
+  dragGhost = { overlay };
+}
+
+function updateDragGhost(event: DragEvent, allowed: boolean): void {
+  if (!dragGhost) {
+    return;
+  }
+  dragGhost.overlay.style.left = `${event.clientX + GHOST_OFFSET_X}px`;
+  dragGhost.overlay.style.top = `${event.clientY - GHOST_OFFSET_Y}px`;
+  dragGhost.overlay.classList.toggle(GHOST_INVALID_CLASS, !allowed);
+}
+
+function clearDragGhost(): void {
+  if (!dragGhost) {
+    return;
+  }
+  dragGhost.overlay.remove();
+  dragGhost = null;
 }
 
 function dragstartStructure(
   view: EditorView,
   event: DragEvent,
 ): { node: PNode; pos: number } | null {
-  const target = event.target;
-  if (!(target instanceof HTMLElement)) {
+  const rawTarget = event.target;
+  if (!(rawTarget instanceof Node)) {
     return null;
   }
-  // Avoid dragging by the title or content, as this would disabled text selections inside of them
-  if (
-    target.closest('.say-structure__content') ||
-    target.closest('.say-structure__title')
-  ) {
+  // This fires when the selection is the text node of the title of a structure, and we want
+  // to get its parent
+  const target =
+    rawTarget instanceof HTMLElement ? rawTarget : rawTarget.parentElement;
+  if (!target) {
+    return null;
+  }
+  // Avoid dragging by the content, as this would disable text selections inside of it
+  if (target.closest('.say-structure__content')) {
     return null;
   }
   const info = structureAtDomPosition(view, target);
@@ -109,7 +180,7 @@ function dragstartStructure(
 // Tries to find the structure at the dom position of the drag, either directly as the node selection or the container of it
 function structureAtDomPosition(
   view: EditorView,
-  target: HTMLElement,
+  target: Element,
 ): { node: PNode; pos: number } | null {
   let pos: number;
   try {
@@ -135,18 +206,21 @@ function structureAtDomPosition(
   return null;
 }
 
-function structureDrop(view: EditorView, event: Event): boolean {
+function structureDrop(
+  view: EditorView,
+  event: DragEvent,
+  isDropEvent: boolean,
+): boolean {
   const info = draggedInfos.get(view);
   if (!info) {
     return false;
   }
   const pos = dropPosition(view, event);
   if (pos === null) {
-    event.preventDefault();
+    updateDragGhost(event, false);
+    setDropEffect(event, false);
     return true;
   }
-  // The position recorded at `dragstart` is still valid: the document does
-  // not change while the gesture is in flight.
   const parent = view.state.doc.resolve(info.pos).parent;
   const { slice: dragSlice } = info;
   const positionOutOfSameStructureType = movePositionOutOfSameStructureType(
@@ -163,13 +237,24 @@ function structureDrop(view: EditorView, event: Event): boolean {
         parent,
       )
     : positionOutOfSameStructureType;
-  if (!dropIsAllowed(info.node, parent, analyzeTarget(resolvedPos))) {
-    event.preventDefault();
+  const allowed = dropIsAllowed(info.node, parent, analyzeTarget(resolvedPos));
+  updateDragGhost(event, allowed);
+  setDropEffect(event, allowed);
+  if (!allowed) {
     return true;
   }
-  performStructureDrop(view, info, resolvedPos.pos);
+  if (isDropEvent) {
+    performStructureDrop(view, info, resolvedPos.pos);
+  }
   event.preventDefault();
   return true;
+}
+
+function setDropEffect(event: DragEvent, allowed: boolean): void {
+  const dataTransfer = event.dataTransfer;
+  if (dataTransfer) {
+    dataTransfer.dropEffect = allowed ? 'move' : 'none';
+  }
 }
 
 function dropPosition(view: EditorView, event: Event): number | null {
