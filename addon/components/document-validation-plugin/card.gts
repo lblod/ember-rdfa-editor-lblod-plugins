@@ -1,3 +1,10 @@
+/**
+ * @deprecated This card is deprecated. We recommend using the new Document
+ * validation sidebar via `documentValidationTab` from
+ * `@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-validation-plugin/tab`,
+ * which renders `document-validation-plugin/pane-ui`.
+ */
+
 import Component from '@glimmer/component';
 import { SayController } from '@lblod/ember-rdfa-editor';
 import AuCard from '@appuniversum/ember-appuniversum/components/au-card';
@@ -36,6 +43,7 @@ function hasProperty<
   return key in obj;
 }
 
+/** @deprecated This card is deprecated. We recommend using the new Document validation sidebar via `documentValidationTab` from `@lblod/ember-rdfa-editor-lblod-plugins/plugins/document-validation-plugin/tab`, which renders `document-validation-plugin/pane-ui`. */
 export default class DocumentValidationPluginCard extends Component<Sig> {
   @tracked developerModalOpen = false;
   get controller() {
